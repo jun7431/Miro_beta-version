@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niro | Seoul picks for right now</title>
+  <link rel="stylesheet" href="/niro.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" aria-label="Niro header">
+      <div class="brand-mark">Niro</div>
+    </header>
+
+    <main class="main-stack">
+      <section class="hero panel" id="landing-screen" aria-labelledby="hero-title">
+        <h1 id="hero-title">Know where to go next in Seoul.</h1>
+        <p class="hero-copy">Three context-aware picks in a fast, lightweight flow.</p>
+        <button class="button button-primary" type="button" id="hero-cta">Start</button>
+      </section>
+
+      <section class="panel wizard-panel" id="flow-section" hidden>
+        <form id="recommendation-form" novalidate>
+          <div class="step-progress" aria-label="Question progress">
+            <span class="step-count" id="step-count">1/3</span>
+            <div class="step-progress-bar" aria-hidden="true">
+              <span class="step-progress-fill" id="step-progress-fill"></span>
+            </div>
+          </div>
+
+          <div class="selection-preview" id="selection-preview" aria-live="polite"></div>
+
+          <fieldset class="question-step is-active" data-step="0">
+            <legend>Which neighborhood are you in?</legend>
+            <div class="choice-grid neighborhoods">
+              <label class="choice"><input type="radio" name="neighborhood" value="hongdae"><span>Hongdae</span></label>
+              <label class="choice"><input type="radio" name="neighborhood" value="itaewon"><span>Itaewon</span></label>
+              <label class="choice"><input type="radio" name="neighborhood" value="myeongdong"><span>Myeongdong</span></label>
+              <label class="choice"><input type="radio" name="neighborhood" value="sharosugil"><span>Sharosugil</span></label>
+            </div>
+            <div class="location-tools">
+              <button class="button button-ghost location-button" type="button" id="use-location">Use my current location</button>
+              <p class="location-feedback" id="location-feedback" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-step" data-step="1">
+            <legend>How much time do you have?</legend>
+            <div class="choice-grid times">
+              <label class="choice"><input type="radio" name="time" value="short"><span>Quick (1-2 hrs)</span></label>
+              <label class="choice"><input type="radio" name="time" value="medium"><span>Half day (3-5 hrs)</span></label>
+              <label class="choice"><input type="radio" name="time" value="long"><span>Full day (6-10 hrs)</span></label>
+              <label class="choice"><input type="radio" name="time" value="day"><span>Overnight (1+ day)</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-step" data-step="2">
+            <legend>What are you in the mood for?</legend>
+            <p class="question-copy">Pick one main plan type, then optionally refine it.</p>
+
+            <div class="question-group">
+              <div class="question-group-head">
+                <span class="question-label">Primary choice</span>
+                <span class="question-hint">Required</span>
+              </div>
+              <div class="choice-grid intents">
+                <label class="choice"><input type="radio" name="intent" value="eat"><span>Eat</span></label>
+                <label class="choice"><input type="radio" name="intent" value="cafe"><span>Cafe / Dessert</span></label>
+                <label class="choice"><input type="radio" name="intent" value="explore"><span>Walk / Explore</span></label>
+                <label class="choice"><input type="radio" name="intent" value="drink"><span>Drinks</span></label>
+                <label class="choice"><input type="radio" name="intent" value="culture"><span>Culture</span></label>
+                <label class="choice"><input type="radio" name="intent" value="mixed"><span>Mixed</span></label>
+              </div>
+            </div>
+
+            <div class="question-group question-group-secondary">
+              <div class="question-group-head">
+                <span class="question-label">Refine your vibe</span>
+                <span class="question-hint">Optional</span>
+              </div>
+              <div class="choice-grid refinements">
+                <label class="choice choice-secondary"><input type="radio" name="refinement" value="quiet"><span>Quiet</span></label>
+                <label class="choice choice-secondary"><input type="radio" name="refinement" value="trendy"><span>Trendy</span></label>
+                <label class="choice choice-secondary"><input type="radio" name="refinement" value="date"><span>Date</span></label>
+                <label class="choice choice-secondary"><input type="radio" name="refinement" value="solo"><span>Solo</span></label>
+                <label class="choice choice-secondary"><input type="radio" name="refinement" value="low_energy"><span>Low energy</span></label>
+                <label class="choice choice-secondary"><input type="radio" name="refinement" value="after_drinks"><span>After drinks</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="step-actions">
+            <button class="button button-ghost" type="button" id="step-back" hidden>Back</button>
+            <button class="button button-primary" type="submit" id="step-submit" hidden>Show my picks</button>
+          </div>
+          <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel results-panel" id="results" aria-labelledby="results-title" hidden>
+        <div class="results-head">
+          <div>
+            <div class="eyebrow">Your Niro moment</div>
+            <h2 id="results-title">Three picks that fit right now.</h2>
+            <p class="results-summary" id="results-summary"></p>
+          </div>
+          <button class="button button-secondary" type="button" id="save-plan">Save This Plan</button>
+        </div>
+
+        <p class="results-note" id="results-note" hidden></p>
+        <div class="results-map-wrap">
+          <div class="results-map" id="results-map" aria-label="Map of selected places"></div>
+        </div>
+        <div class="results-browser" id="results-browser">
+          <div class="results-progress" aria-label="Recommendation progress">
+            <span class="results-progress-text" id="results-progress-text">Pick 1 of 3</span>
+            <div class="results-progress-dots" id="results-progress-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="swipe-stage" id="swipe-stage">
+            <div class="active-result-slot" id="active-result-slot"></div>
+            <div class="results-queue" id="results-queue"></div>
+          </div>
+
+          <div class="results-stack-actions" id="results-stack-actions">
+            <button class="button button-ghost" type="button" id="result-skip">Skip</button>
+            <button class="button button-primary" type="button" id="result-good-pick">Good pick</button>
+            <button class="button button-secondary" type="button" id="result-next">Next</button>
+          </div>
+
+          <div class="results-stack-end" id="results-stack-end" hidden></div>
+        </div>
+        <div class="itinerary-card" id="itinerary-card"></div>
+        <p class="save-feedback" id="save-feedback" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Prototype using Kakao place search. No live hours, reviews, booking, or route optimization.
+    </footer>
+  </div>
+
+  <script src="/app-config.js"></script>
+  <script type="module" src="/niro-app.js"></script>
+</body>
+</html>

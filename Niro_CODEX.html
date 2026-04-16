@@ -1,0 +1,3733 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niro | Seoul picks for right now</title>
+  <style>
+    :root {
+      --surface: rgba(255, 252, 247, 0.84);
+      --ink: #1e2428;
+      --muted: #676359;
+      --accent: #1f6b67;
+      --accent-deep: #154d4a;
+      --accent-soft: rgba(31, 107, 103, 0.12);
+      --shadow: 0 24px 60px rgba(52, 47, 40, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.72), transparent 32%),
+        radial-gradient(circle at 85% 12%, rgba(201, 112, 77, 0.14), transparent 26%),
+        linear-gradient(180deg, #f8f3ec 0%, #efe6da 48%, #f5efe8 100%);
+      line-height: 1.5;
+    }
+
+    body.sheet-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page-shell {
+      width: min(calc(100% - 1.25rem), var(--max-width));
+      margin: 0 auto;
+      padding: 1rem 0 4rem;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 1rem 0 0.4rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, #82b8aa 100%);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+    }
+
+    .header-note,
+    .eyebrow,
+    .tag,
+    .category-pill,
+    .meta-pill,
+    .badge-pill {
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .header-note {
+      padding: 0.45rem 0.8rem;
+      background: rgba(255, 253, 249, 0.7);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      color: var(--muted);
+    }
+
+    main {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      align-content: center;
+      min-height: calc(100vh - 7rem);
+      padding: 1.9rem 1.45rem;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -6% -18% auto;
+      width: 14rem;
+      height: 14rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(31, 107, 103, 0.18), transparent 65%);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.72rem;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1,
+    .section-title,
+    .results-head h2,
+    .itinerary-card h3,
+    .sheet-card h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 {
+      margin-top: 0;
+      font-size: clamp(2.6rem, 7vw, 4.9rem);
+      max-width: 9ch;
+    }
+
+    .hero-copy,
+    .section-copy,
+    .microcopy,
+    .small-note,
+    .prototype-note,
+    .analytics-note,
+    .save-feedback,
+    .form-feedback,
+    .saved-plan-meta,
+    .question-copy,
+    .results-summary {
+      color: var(--muted);
+    }
+
+    .hero-copy {
+      margin: 0.95rem 0 0;
+      max-width: 21rem;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.95rem 1.3rem;
+      min-height: 3.3rem;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid rgba(31, 107, 103, 0.24);
+      outline-offset: 2px;
+    }
+
+    .button.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, #1a524f 100%);
+      box-shadow: 0 14px 30px rgba(31, 107, 103, 0.26);
+    }
+
+    .button.secondary,
+    .button.ghost {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .button.secondary {
+      color: var(--accent-deep);
+      border: 1px solid rgba(31, 107, 103, 0.16);
+    }
+
+    .button.ghost {
+      color: var(--ink);
+      border: 1px solid rgba(30, 36, 40, 0.1);
+      min-height: 2.9rem;
+      padding: 0.78rem 1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.8rem;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(30, 36, 40, 0.09);
+    }
+
+    .prototype-note {
+      margin-top: 1rem;
+      max-width: 24rem;
+      font-size: 0.92rem;
+    }
+
+    .triptych,
+    .steps-grid,
+    .results-grid,
+    .analytics-grid {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .section-card,
+    .step-card,
+    .analytics-metric,
+    .result-card,
+    .itinerary-card,
+    .sheet-card {
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      border-radius: var(--radius-lg);
+    }
+
+    .section-card,
+    .step-card {
+      padding: 1.15rem;
+    }
+
+    .section-card h3,
+    .step-card h3,
+    .result-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-card p,
+    .step-card p,
+    .result-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .steps,
+    .form-panel,
+    .results,
+    .analytics,
+    .footer {
+      padding: 1.4rem;
+    }
+
+    .form-panel {
+      width: min(100%, 44rem);
+      margin: 0 auto;
+    }
+
+    .section-intro {
+      max-width: 38rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 5.2vw, 3rem);
+      margin-top: 0.35rem;
+    }
+
+    .step-number {
+      display: inline-flex;
+      width: 2rem;
+      height: 2rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    legend {
+      margin-bottom: 0.1rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .choice {
+      position: relative;
+      display: block;
+    }
+
+    .choice input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.4rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .choice input:checked + span {
+      border-color: rgba(31, 107, 103, 0.62);
+      background: linear-gradient(180deg, rgba(31, 107, 103, 0.11), rgba(255, 255, 255, 0.95));
+      box-shadow: 0 10px 20px rgba(31, 107, 103, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .choice input:focus-visible + span {
+      outline: 3px solid rgba(31, 107, 103, 0.22);
+      outline-offset: 2px;
+    }
+
+    .submit-row {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.2rem;
+    }
+
+    .selection-preview {
+      display: none;
+    }
+
+    .selection-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
+    .wizard-form {
+      gap: 1.15rem;
+    }
+
+    .step-progress {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .step-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .step-progress-bar {
+      width: 100%;
+      height: 0.42rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(30, 36, 40, 0.08);
+    }
+
+    .step-progress-fill {
+      display: block;
+      width: 33.33%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--accent) 0%, #82b8aa 100%);
+      transition: width 220ms ease;
+    }
+
+    .question-step {
+      display: none;
+      gap: 0.7rem;
+      min-height: 18rem;
+      align-content: start;
+    }
+
+    .question-step.active {
+      display: grid;
+      animation: fadeUp 260ms ease;
+    }
+
+    .step-actions {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .results {
+      display: none;
+      gap: 1rem;
+    }
+
+    .results.visible {
+      display: grid;
+      animation: fadeUp 360ms ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .results-head {
+      display: grid;
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    .results-head h2 {
+      margin-top: 0.35rem;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+    }
+
+    .results-summary {
+      margin: 0.65rem 0 0;
+    }
+
+    .results-summary strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .results-note {
+      margin: 0;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: rgba(31, 107, 103, 0.08);
+      border: 1px solid rgba(31, 107, 103, 0.12);
+      color: var(--accent-deep);
+      font-size: 0.92rem;
+    }
+
+    .results-map-wrap {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .results-map {
+      width: 100%;
+      height: 17rem;
+    }
+
+    .result-card {
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .result-card.is-emphasized {
+      border-color: rgba(31, 107, 103, 0.2);
+      box-shadow: 0 18px 36px rgba(31, 107, 103, 0.08);
+    }
+
+    .result-card.is-active {
+      border-color: rgba(31, 107, 103, 0.42);
+      box-shadow: 0 16px 30px rgba(31, 107, 103, 0.12);
+    }
+
+    .card-topline,
+    .card-meta,
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .card-topline {
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .category-pill,
+    .meta-pill,
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.62rem;
+      letter-spacing: 0.02em;
+    }
+
+    .category-pill {
+      background: rgba(30, 36, 40, 0.06);
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      color: var(--ink);
+    }
+
+    .badge-pill {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border: 1px solid rgba(31, 107, 103, 0.1);
+    }
+
+    .badge-pill.emphasis {
+      background: rgba(201, 112, 77, 0.12);
+      color: #7d4b37;
+      border-color: rgba(201, 112, 77, 0.16);
+    }
+
+    .card-description {
+      color: var(--muted);
+    }
+
+    .card-address {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .trust-cue {
+      display: grid;
+      gap: 0.28rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(201, 112, 77, 0.08), rgba(255, 255, 255, 0.88));
+      border: 1px solid rgba(201, 112, 77, 0.12);
+      color: #694736;
+      font-size: 0.92rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .card-link {
+      color: var(--accent-deep);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .card-link:hover,
+    .card-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .trust-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(105, 71, 54, 0.8);
+    }
+
+    .result-card .why {
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .itinerary-card {
+      padding: 1.2rem;
+      display: grid;
+      gap: 0.9rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(244, 239, 232, 0.82));
+    }
+
+    .itinerary-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .itinerary-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+    }
+
+    .itinerary-stops {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .itinerary-stop {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+      align-items: start;
+    }
+
+    .stop-index {
+      width: 1.95rem;
+      height: 1.95rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .stop-name {
+      display: block;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .stop-meta {
+      display: block;
+      margin-top: 0.12rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .button.ghost.is-confirmed {
+      background: linear-gradient(135deg, var(--accent) 0%, #1a524f 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .analytics {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(30, 36, 40, 0.08);
+      box-shadow: none;
+    }
+
+    .analytics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 1rem;
+    }
+
+    .analytics-metric {
+      padding: 1rem;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .metric-label {
+      display: block;
+      margin-top: 0.2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .saved-plan-meta {
+      margin-top: 0.9rem;
+    }
+
+    .footer {
+      text-align: center;
+      padding-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .footer p {
+      margin: 0;
+      opacity: 0.88;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        width: min(calc(100% - 2rem), var(--max-width));
+        padding-top: 1.2rem;
+      }
+
+      .hero,
+      .steps,
+      .form-panel,
+      .results,
+      .analytics,
+      .footer {
+        padding: 1.7rem;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .choice-grid.neighborhoods,
+      .choice-grid.times,
+      .choice-grid.vibes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .results-head {
+        grid-template-columns: 1fr auto;
+      }
+
+      .results-map {
+        height: 20rem;
+      }
+
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        min-height: calc(100vh - 8rem);
+        padding: 2.8rem;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .choice-grid.neighborhoods {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .choice-grid.vibes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .analytics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" aria-label="Niro header">
+      <div class="brand-mark">Niro</div>
+    </header>
+
+    <main>
+      <section class="hero panel" id="landing-screen" aria-labelledby="hero-title">
+        <h1 id="hero-title">Know where to go next in Seoul.</h1>
+        <p class="hero-copy">Three context-aware picks in a fast, lightweight flow.</p>
+        <div class="hero-actions">
+          <button class="button primary" type="button" id="hero-cta">Start</button>
+        </div>
+      </section>
+
+      <section class="form-panel panel" id="form-section" aria-labelledby="form-title" hidden>
+        <div class="form-layout">
+          <form id="recommendation-form" class="wizard-form" novalidate>
+            <h2 class="section-title" id="form-title" hidden>Answer 3 quick questions</h2>
+            <div class="step-progress" aria-label="Question progress">
+              <span class="step-count" id="step-count">1/3</span>
+              <div class="step-progress-bar"><span class="step-progress-fill" id="step-progress-fill"></span></div>
+            </div>
+            <div class="selection-preview" id="selection-preview" aria-live="polite"></div>
+
+            <fieldset class="question-step active" data-step="0">
+              <legend>Which neighborhood are you in?</legend>
+              <div class="choice-grid neighborhoods">
+                <label class="choice"><input type="radio" name="neighborhood" value="hongdae"><span>Hongdae</span></label>
+                <label class="choice"><input type="radio" name="neighborhood" value="itaewon"><span>Itaewon</span></label>
+                <label class="choice"><input type="radio" name="neighborhood" value="myeongdong"><span>Myeongdong</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="question-step" data-step="1">
+              <legend>How much time do you have?</legend>
+              <div class="choice-grid times">
+                <label class="choice"><input type="radio" name="time" value="short"><span>Quick (1-2 hrs)</span></label>
+                <label class="choice"><input type="radio" name="time" value="medium"><span>Half day (3-5 hrs)</span></label>
+                <label class="choice"><input type="radio" name="time" value="long"><span>Full day (6-10 hrs)</span></label>
+                <label class="choice"><input type="radio" name="time" value="day"><span>Overnight (1+ day)</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="question-step" data-step="2">
+              <legend>What is your current vibe?</legend>
+              <div class="choice-grid vibes">
+                <label class="choice"><input type="radio" name="vibe" value="just_landed"><span>Just landed</span></label>
+                <label class="choice"><input type="radio" name="vibe" value="low_energy"><span>Low energy</span></label>
+                <label class="choice"><input type="radio" name="vibe" value="hungry"><span>Hungry</span></label>
+                <label class="choice"><input type="radio" name="vibe" value="after_drinks"><span>After drinks</span></label>
+                <label class="choice"><input type="radio" name="vibe" value="solo_wandering"><span>Solo wandering</span></label>
+                <label class="choice"><input type="radio" name="vibe" value="casual_date"><span>Casual date</span></label>
+              </div>
+            </fieldset>
+
+            <div class="submit-row">
+              <div class="step-actions">
+                <button class="button ghost" type="button" id="step-back" hidden>Back</button>
+              </div>
+              <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="triptych" aria-label="Common traveler pain points" hidden>
+        <article class="section-card">
+          <h3>Google Maps shows the same places to everyone.</h3>
+          <p>You still have to guess which option fits your energy, timing, and mood right now.</p>
+        </article>
+        <article class="section-card">
+          <h3>Travel blogs feel generic by the time you need them.</h3>
+          <p>They rarely help when you only have a few hours or you just landed with zero plan.</p>
+        </article>
+        <article class="section-card">
+          <h3>Your moment matters more than a top-10 list.</h3>
+          <p>Low energy, hungry, solo, or after drinks are different moods and should lead to different picks.</p>
+        </article>
+      </section>
+
+      <section class="steps panel" aria-labelledby="how-it-works-title" hidden>
+        <div class="section-intro">
+          <div class="eyebrow">How it works</div>
+          <h2 class="section-title" id="how-it-works-title">A faster way to decide what to do next.</h2>
+          <p class="section-copy">
+            This MVP keeps the interaction intentionally light so you can test whether context-based picks feel more useful than another generic list.
+          </p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">1</div>
+            <h3>Tell us where you are</h3>
+            <p>Choose the neighborhood you are already in so the picks feel grounded in your current reality.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">2</div>
+            <h3>Tell us your time and mood</h3>
+            <p>Share your time range and current vibe so the picks match the pace you actually want.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">3</div>
+            <h3>Get 3 picks for this exact moment</h3>
+            <p>Receive exactly three curated prototype recommendations and one sensible mini-itinerary.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="results panel" id="results" aria-labelledby="results-title" aria-live="polite" hidden>
+        <div class="results-head">
+          <div>
+            <div class="eyebrow">Your Niro moment</div>
+            <h2 id="results-title">Three picks that fit right now.</h2>
+            <p class="results-summary" id="results-summary"></p>
+          </div>
+          <button class="button secondary" type="button" id="save-plan">Save This Plan</button>
+        </div>
+        <p class="results-note" id="results-note" hidden></p>
+        <div class="results-map-wrap">
+          <div class="results-map" id="results-map" aria-label="Map of selected places"></div>
+        </div>
+        <div class="results-grid" id="results-grid"></div>
+        <div class="itinerary-card" id="itinerary-card"></div>
+        <p class="save-feedback" id="save-feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="analytics panel" aria-labelledby="analytics-title" hidden>
+        <div class="section-intro">
+          <div class="eyebrow">Behavioral signals</div>
+          <h2 class="section-title" id="analytics-title">Simple demo analytics for testing sessions.</h2>
+          <p class="section-copy">
+            These counts are stored only in this browser with localStorage so refreshes do not wipe them during a prototype test.
+          </p>
+        </div>
+        <div class="analytics-grid">
+          <div class="analytics-metric"><span class="metric-value" id="metric-get-picks">0</span><span class="metric-label">Get My Picks clicks</span></div>
+          <div class="analytics-metric"><span class="metric-value" id="metric-save-plan">0</span><span class="metric-label">Save This Plan clicks</span></div>
+          <div class="analytics-metric"><span class="metric-value" id="metric-go-here">0</span><span class="metric-label">I&#8217;d Go Here signals</span></div>
+          <div class="analytics-metric"><span class="metric-value" id="metric-plans-generated">0</span><span class="metric-label">Plans generated</span></div>
+        </div>
+        <p class="saved-plan-meta" id="saved-plan-meta">No saved plan on this device yet.</p>
+        <p class="analytics-note">Prototype only. Recommendations are curated sample picks, not live availability or production analytics.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Prototype sample picks only. No live hours, maps, or booking data.</p>
+    </footer>
+  </div>
+
+  <script>
+    window.NIRO_CONFIG = window.NIRO_CONFIG || {};
+  </script>
+  <script src="/app-config.js"></script>
+  <script>
+    // Curated prototype data. These are sample picks, not live businesses or real-time listings.
+    const placeData = [
+      {
+        id: "hongdae-transit-house",
+        name: "Transit House Coffee",
+        category: "Cafe",
+        neighborhood: "hongdae",
+        description: "Soft light, strong coffee, and enough breathing room to land without feeling rushed.",
+        why: "Useful when you just arrived or need an easy first stop before deciding on anything bigger.",
+        spend: "$",
+        timeFit: "Quick reset",
+        badge: "Easy landing",
+        trustCue: "Good for first-time visitors",
+        vibes: ["just_landed", "low_energy", "solo_wandering"],
+        times: ["short", "half"],
+        role: "settle"
+      },
+      {
+        id: "hongdae-noodle-atelier",
+        name: "Yeonnam Noodle Atelier",
+        category: "Comfort meal",
+        neighborhood: "hongdae",
+        description: "Hand-cut noodles and warm broth in a room that feels local without being intimidating.",
+        why: "A reliable move when hunger matters more than hunting for the perfect photo stop.",
+        spend: "$$",
+        timeFit: "Quick meal",
+        badge: "Local comfort",
+        trustCue: "Great when you are hungry",
+        vibes: ["hungry", "after_drinks", "just_landed"],
+        times: ["short", "half", "evening"],
+        role: "eat"
+      },
+      {
+        id: "hongdae-quiet-garden",
+        name: "Gyeongui Quiet Garden",
+        category: "Tea room",
+        neighborhood: "hongdae",
+        description: "A tucked-back tea room with gentle seating, low volume, and a slower pace than the main streets.",
+        why: "A calm place to reset when the neighborhood feels louder than your actual energy level.",
+        spend: "$$",
+        timeFit: "Relaxed reset",
+        badge: "Hidden calm",
+        trustCue: "Easy solo stop",
+        vibes: ["low_energy", "solo_wandering", "casual_date"],
+        times: ["short", "half"],
+        role: "reset"
+      },
+      {
+        id: "hongdae-record-lane",
+        name: "Record Lane Basement",
+        category: "Listening bar",
+        neighborhood: "hongdae",
+        description: "A small vinyl room with warm light and a more grown-up evening rhythm.",
+        why: "Lets the night feel memorable without throwing you into a loud, high-effort scene.",
+        spend: "$$$",
+        timeFit: "Evening-friendly",
+        badge: "Local feel",
+        trustCue: "Good after a late night",
+        vibes: ["after_drinks", "casual_date", "solo_wandering"],
+        times: ["evening"],
+        role: "nightcap"
+      },
+      {
+        id: "hongdae-alley-bites",
+        name: "Seongmi Alley Bites",
+        category: "Snack bar",
+        neighborhood: "hongdae",
+        description: "Counter-style small plates that make a fast decision feel like the right one.",
+        why: "Helpful when you are hungry and want something quick before moving on again.",
+        spend: "$",
+        timeFit: "Quick stop",
+        badge: "Fast favorite",
+        trustCue: "Good between stops",
+        vibes: ["hungry", "just_landed", "solo_wandering"],
+        times: ["short", "evening"],
+        role: "eat"
+      },
+      {
+        id: "hongdae-letterpress-studio",
+        name: "Yeonnam Letterpress Studio",
+        category: "Design cafe",
+        neighborhood: "hongdae",
+        description: "Coffee, prints, and a softly curated room that feels thoughtful without trying too hard.",
+        why: "Works well when you want a date-friendly stop or a solo browse with some character.",
+        spend: "$$",
+        timeFit: "Relaxed browse",
+        badge: "Date-ready",
+        trustCue: "Good for a casual date",
+        vibes: ["casual_date", "solo_wandering", "low_energy"],
+        times: ["half", "evening"],
+        role: "browse"
+      },
+      {
+        id: "hongdae-footbridge-walk",
+        name: "Sunset Footbridge Walk",
+        category: "Walking route",
+        neighborhood: "hongdae",
+        description: "A gentle stretch with easy exits, enough people-watching, and no need to overcommit.",
+        why: "Ideal when you want movement and atmosphere without forcing a packed plan.",
+        spend: "$",
+        timeFit: "Flexible wander",
+        badge: "City rhythm",
+        trustCue: "Easy if you are wandering solo",
+        vibes: ["solo_wandering", "casual_date", "low_energy"],
+        times: ["short", "half", "evening"],
+        role: "stroll"
+      },
+      {
+        id: "hongdae-dawn-broth",
+        name: "Dawn Broth Counter",
+        category: "Late-night soup",
+        neighborhood: "hongdae",
+        description: "A simple broth-and-rice stop that feels restorative after the night ran longer than planned.",
+        why: "A caring recovery option when you need comfort more than momentum.",
+        spend: "$",
+        timeFit: "Late-night recovery",
+        badge: "Recovery pick",
+        trustCue: "Good after drinks",
+        vibes: ["after_drinks", "hungry", "low_energy"],
+        times: ["short", "evening"],
+        role: "eat"
+      },
+      {
+        id: "itaewon-ridgeway",
+        name: "Ridgeway Espresso Room",
+        category: "Cafe",
+        neighborhood: "itaewon",
+        description: "An easy, polished coffee stop with enough space to orient yourself before the neighborhood pulls you in.",
+        why: "Good when you just landed nearby and need a clean first decision.",
+        spend: "$$",
+        timeFit: "Quick reset",
+        badge: "Easy start",
+        trustCue: "Good for first-time visitors",
+        vibes: ["just_landed", "low_energy", "solo_wandering"],
+        times: ["short", "half"],
+        role: "settle"
+      },
+      {
+        id: "itaewon-hbc-terrace",
+        name: "HBC Terrace Brunch",
+        category: "Brunch spot",
+        neighborhood: "itaewon",
+        description: "A slower, airy brunch room that feels relaxed rather than performative.",
+        why: "Useful when your energy is low and you need a softer pace with an easy seat.",
+        spend: "$$",
+        timeFit: "Relaxed stop",
+        badge: "Soft landing",
+        trustCue: "Easy when plans are fuzzy",
+        vibes: ["low_energy", "casual_date", "just_landed"],
+        times: ["half", "evening"],
+        role: "reset"
+      },
+      {
+        id: "itaewon-stone-bowl",
+        name: "Stone Bowl Kitchen",
+        category: "Comfort meal",
+        neighborhood: "itaewon",
+        description: "Warm rice bowls and dependable flavors in a room that feels grounded and unfussy.",
+        why: "A strong move when you are hungry and want something satisfying without overthinking it.",
+        spend: "$$",
+        timeFit: "Quick meal",
+        badge: "Reliable meal",
+        trustCue: "Good if you need food first",
+        vibes: ["hungry", "after_drinks", "just_landed"],
+        times: ["short", "half", "evening"],
+        role: "eat"
+      },
+      {
+        id: "itaewon-lantern-stair",
+        name: "Lantern Stair Bar",
+        category: "Cocktail bar",
+        neighborhood: "itaewon",
+        description: "A tucked-away staircase bar with a polished but still approachable evening feel.",
+        why: "Fits a late-night reset or a casual date better than chasing the loudest room around you.",
+        spend: "$$$",
+        timeFit: "Evening-friendly",
+        badge: "Hidden gem",
+        trustCue: "Good for a calmer night out",
+        vibes: ["after_drinks", "casual_date", "solo_wandering"],
+        times: ["evening"],
+        role: "nightcap"
+      },
+      {
+        id: "itaewon-platform-book-lounge",
+        name: "Platform Book Lounge",
+        category: "Book cafe",
+        neighborhood: "itaewon",
+        description: "A quiet lounge for reading, sketching, or simply decompressing without disappearing from the city.",
+        why: "A thoughtful pick when you are wandering solo and want a place with a little depth.",
+        spend: "$$",
+        timeFit: "Relaxed browse",
+        badge: "Quiet local feel",
+        trustCue: "Easy solo stop",
+        vibes: ["solo_wandering", "low_energy", "casual_date"],
+        times: ["half", "evening"],
+        role: "browse"
+      },
+      {
+        id: "itaewon-olive-courtyard",
+        name: "Olive Courtyard Bistro",
+        category: "Bistro",
+        neighborhood: "itaewon",
+        description: "A softly lit courtyard bistro that feels warm and conversational instead of overly formal.",
+        why: "A sensible date choice when you want something tasteful and low-pressure.",
+        spend: "$$$",
+        timeFit: "Longer linger",
+        badge: "Date-ready",
+        trustCue: "Good for a casual date",
+        vibes: ["casual_date", "hungry", "after_drinks"],
+        times: ["half", "evening"],
+        role: "eat"
+      },
+      {
+        id: "itaewon-side-street-walk",
+        name: "Namsan Side-Street Walk",
+        category: "Walking route",
+        neighborhood: "itaewon",
+        description: "A quieter walk above the busiest strip, with room to move without committing to a full plan.",
+        why: "Works when you want to absorb the area gradually rather than jump straight into a venue.",
+        spend: "$",
+        timeFit: "Flexible wander",
+        badge: "City rhythm",
+        trustCue: "Easy if you are solo",
+        vibes: ["solo_wandering", "just_landed", "low_energy"],
+        times: ["short", "half", "evening"],
+        role: "stroll"
+      },
+      {
+        id: "itaewon-cedar-soup",
+        name: "Cedar Soup House",
+        category: "Recovery meal",
+        neighborhood: "itaewon",
+        description: "A broth-heavy, low-drama kitchen that makes sense when the previous night still lingers.",
+        why: "Useful after drinks or when you need something simple before the rest of the day becomes possible.",
+        spend: "$",
+        timeFit: "Quick recovery",
+        badge: "Recovery pick",
+        trustCue: "Good after a late night",
+        vibes: ["after_drinks", "hungry", "low_energy"],
+        times: ["short", "evening"],
+        role: "eat"
+      },
+      {
+        id: "myeongdong-noon-market",
+        name: "Post Office Alley Coffee",
+        category: "Cafe",
+        neighborhood: "myeongdong",
+        description: "A side-street coffee room with window seats and a calmer pace than the main retail corridor.",
+        why: "An easy first stop when you need to settle in without committing to a bigger plan.",
+        spend: "$",
+        timeFit: "Quick reset",
+        badge: "Easy landing",
+        trustCue: "Easy first stop if you are new here",
+        vibes: ["just_landed", "low_energy", "solo_wandering"],
+        times: ["short", "half"],
+        role: "settle"
+      },
+      {
+        id: "myeongdong-kalguksu-annex",
+        name: "Alley Kalguksu Kitchen",
+        category: "Comfort meal",
+        neighborhood: "myeongdong",
+        description: "Knife-cut noodles and dumplings in a back-lane room where the decision stays simple.",
+        why: "Solves hunger fast and feels closer to a local routine than a tourist checklist stop.",
+        spend: "$$",
+        timeFit: "Quick meal",
+        badge: "Local comfort",
+        trustCue: "Low-pressure meal when food comes first",
+        vibes: ["hungry", "just_landed", "after_drinks"],
+        times: ["short", "half", "evening"],
+        role: "eat"
+      },
+      {
+        id: "myeongdong-lantern-hanok",
+        name: "Wood Stair Tea Room",
+        category: "Tea room",
+        neighborhood: "myeongdong",
+        description: "A wood-lined tea room tucked above street level, with a softer pace than the busy lanes below.",
+        why: "Useful when you want Myeongdong to feel calmer without traveling far.",
+        spend: "$$",
+        timeFit: "Relaxed reset",
+        badge: "Hidden calm",
+        trustCue: "Low-pressure choice when your energy is low",
+        vibes: ["low_energy", "casual_date", "solo_wandering"],
+        times: ["short", "half"],
+        role: "reset"
+      },
+      {
+        id: "myeongdong-night-broth",
+        name: "Late Bowl Gukbap",
+        category: "Late-night soup",
+        neighborhood: "myeongdong",
+        description: "A plain, warm broth counter that makes late-night Myeongdong feel practical again.",
+        why: "A better move than one more loud stop when what you need is warmth and recovery.",
+        spend: "$",
+        timeFit: "Late-night recovery",
+        badge: "Recovery pick",
+        trustCue: "Gentle recovery pick after a late night",
+        vibes: ["after_drinks", "hungry", "low_energy"],
+        times: ["short", "evening"],
+        role: "eat"
+      },
+      {
+        id: "myeongdong-archive-book-tea",
+        name: "Archive Alley Reading Room",
+        category: "Book cafe",
+        neighborhood: "myeongdong",
+        description: "A compact reading cafe just off the busier blocks, good for a slower hour that still feels central.",
+        why: "A thoughtful solo anchor when you want somewhere quiet, local-feeling, and easy to stay for a while.",
+        spend: "$$",
+        timeFit: "Relaxed browse",
+        badge: "Quiet local feel",
+        trustCue: "Works well if you are wandering alone",
+        vibes: ["solo_wandering", "low_energy", "casual_date"],
+        times: ["half", "evening"],
+        role: "browse"
+      },
+      {
+        id: "myeongdong-pocket-walk",
+        name: "Cathedral Backstreet Walk",
+        category: "Walking route",
+        neighborhood: "myeongdong",
+        description: "A gentle uphill route through smaller lanes near the cathedral, calmer than the retail rush below.",
+        why: "Good when you want air and a local-feeling reset without turning it into a big detour.",
+        spend: "$",
+        timeFit: "Flexible wander",
+        badge: "City rhythm",
+        trustCue: "Easy between stops when you do not want to overthink",
+        vibes: ["solo_wandering", "casual_date", "just_landed"],
+        times: ["short", "half", "evening"],
+        role: "stroll"
+      },
+      {
+        id: "myeongdong-silk-toast",
+        name: "Upstairs Dessert Salon",
+        category: "Dessert cafe",
+        neighborhood: "myeongdong",
+        description: "A softly lit upstairs dessert room that feels polished without asking for a big evening plan.",
+        why: "An easy yes when you want something warm, date-friendly, and not too performative.",
+        spend: "$$",
+        timeFit: "Relaxed linger",
+        badge: "Date-ready",
+        trustCue: "Comfortable if you want an easy date stop",
+        vibes: ["casual_date", "just_landed", "low_energy"],
+        times: ["half", "evening"],
+        role: "browse"
+      },
+      {
+        id: "myeongdong-market-alley",
+        name: "Mandu Alley Counter",
+        category: "Snack counter",
+        neighborhood: "myeongdong",
+        description: "A narrow dumpling-and-snack counter for quick bites when momentum matters more than ceremony.",
+        why: "Good for a short gap when hunger matters more than browsing.",
+        spend: "$",
+        timeFit: "Quick stop",
+        badge: "Fast favorite",
+        trustCue: "Fast, low-pressure choice between stops",
+        vibes: ["hungry", "solo_wandering", "after_drinks"],
+        times: ["short", "evening"],
+        role: "eat"
+      }
+    ];
+
+    const labels = {
+      neighborhood: {
+        hongdae: "Hongdae",
+        itaewon: "Itaewon",
+        myeongdong: "Myeongdong"
+      },
+      time: {
+        short: "Quick (1-2 hrs)",
+        medium: "Half day (3-5 hrs)",
+        long: "Full day (6-10 hrs)",
+        day: "Overnight (1+ day)"
+      },
+      vibe: {
+        just_landed: "Just landed",
+        low_energy: "Low energy",
+        hungry: "Hungry",
+        after_drinks: "After drinks",
+        solo_wandering: "Solo wandering",
+        casual_date: "Casual date"
+      }
+    };
+
+    const relatedVibes = {
+      just_landed: ["low_energy", "hungry", "solo_wandering"],
+      low_energy: ["just_landed", "solo_wandering", "casual_date"],
+      hungry: ["just_landed", "after_drinks", "low_energy"],
+      after_drinks: ["hungry", "low_energy", "solo_wandering"],
+      solo_wandering: ["low_energy", "just_landed", "casual_date"],
+      casual_date: ["solo_wandering", "low_energy", "hungry"]
+    };
+
+    const timeRoleBonus = {
+      short: ["settle", "eat", "reset", "stroll"],
+      medium: ["browse", "reset", "stroll", "eat"],
+      long: ["stroll", "browse", "eat", "nightcap"],
+      day: ["browse", "stroll", "eat", "reset"]
+    };
+
+    const itineraryRoleOrder = {
+      just_landed: ["settle", "eat", "stroll", "browse", "nightcap", "reset"],
+      low_energy: ["reset", "settle", "eat", "browse", "stroll", "nightcap"],
+      hungry: ["eat", "settle", "stroll", "browse", "nightcap", "reset"],
+      after_drinks: ["eat", "reset", "settle", "stroll", "nightcap", "browse"],
+      solo_wandering: ["browse", "stroll", "settle", "eat", "reset", "nightcap"],
+      casual_date: ["eat", "browse", "stroll", "nightcap", "reset", "settle"]
+    };
+
+    const summaryCopy = {
+      just_landed: "These picks keep the first decision easy and lower the pressure to research more.",
+      low_energy: "These picks lean calm, comfortable, and low-friction for the energy you actually have.",
+      hungry: "These picks solve the food question first, then keep the rest of the plan easy.",
+      after_drinks: "These picks prioritize recovery, warmth, and a softer version of the neighborhood.",
+      solo_wandering: "These picks give solo time some structure without making it feel overplanned.",
+      casual_date: "These picks aim for thoughtful, easy chemistry rather than a high-effort date script."
+    };
+
+    const timeSummaryCopy = {
+      short: "Quick-stop picks so a short window still feels easy to use well.",
+      medium: "A half-day set with enough room to settle in and linger a bit.",
+      long: "A fuller set that can carry more of the day without feeling overplanned.",
+      day: "A looser overnight arc with stronger anchors and less pressure to rush."
+    };
+
+    const timeBadgeCopy = {
+      short: {
+        strong: "Best for Quick",
+        supporting: "Easy quick-window pick"
+      },
+      medium: {
+        strong: "Best for Half day",
+        supporting: "Good if you can linger"
+      },
+      long: {
+        strong: "Best for Full day",
+        supporting: "Works for a longer stretch"
+      },
+      day: {
+        strong: "Best for Overnight",
+        supporting: "Flexible if you have extra time"
+      }
+    };
+
+    const itineraryToneCopy = {
+      short: {
+        title: "A quick 2-stop plan",
+        description: "Keep it light: make one easy move, then one more if the area still feels right.",
+        steps: ["Start at", "Then move to"]
+      },
+      medium: {
+        title: "An easy 3-stop stretch",
+        description: "Use the extra hours without turning it into a whole planning project.",
+        steps: ["Start at", "Then move to", "Finish with"]
+      },
+      long: {
+        title: "A longer 3-stop flow",
+        description: "You have room to linger, reset, and let the area open up gradually.",
+        steps: ["Start at", "Then drift to", "Finish with"]
+      },
+      day: {
+        title: "A loose full-day arc",
+        description: "Treat these as strong anchors, not a strict schedule.",
+        steps: ["Start with", "Later, move to", "Keep this for later"]
+      }
+    };
+
+    const analyticsKey = "niro-demo-analytics";
+    const savedPlanKey = "niro-demo-saved-plan";
+    const goHereLabel = "I" + String.fromCharCode(8217) + "d go here";
+    const goodPickLabel = "Good pick " + String.fromCharCode(10003);
+
+    const resultsSection = document.getElementById("results");
+    const formSection = document.getElementById("form-section");
+    const resultsGrid = document.getElementById("results-grid");
+    const resultsSummary = document.getElementById("results-summary");
+    const itineraryCard = document.getElementById("itinerary-card");
+    const form = document.getElementById("recommendation-form");
+    const formFeedback = document.getElementById("form-feedback");
+    const savePlanButton = document.getElementById("save-plan");
+    const saveFeedback = document.getElementById("save-feedback");
+    const savedPlanMeta = document.getElementById("saved-plan-meta");
+    const heroCta = document.getElementById("hero-cta");
+    const selectionPreview = document.getElementById("selection-preview");
+    const stepCount = document.getElementById("step-count");
+    const stepProgressFill = document.getElementById("step-progress-fill");
+    const stepBackButton = document.getElementById("step-back");
+    const formSteps = Array.from(form.querySelectorAll(".question-step"));
+    const stepFieldNames = ["neighborhood", "time", "vibe"];
+
+    let currentPlan = null;
+    let analytics = loadAnalytics();
+    let currentFormStep = 0;
+
+    renderAnalytics();
+    renderSavedPlanMeta();
+    refreshWizard();
+
+    heroCta.addEventListener("click", () => {
+      openFlow();
+    });
+
+    form.addEventListener("change", (event) => {
+      if (!(event.target instanceof HTMLInputElement)) {
+        return;
+      }
+
+      hideResults();
+      refreshWizard();
+
+      const activeField = stepFieldNames[currentFormStep];
+      if (event.target.name === activeField) {
+        window.setTimeout(() => {
+          if (currentFormStep < formSteps.length - 1) {
+            goToStep(currentFormStep + 1);
+            return;
+          }
+
+          completeFlow();
+        }, 160);
+      }
+    });
+
+    stepBackButton.addEventListener("click", () => {
+      goToStep(currentFormStep - 1);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      completeFlow();
+    });
+
+    savePlanButton.addEventListener("click", () => {
+      if (!currentPlan) {
+        return;
+      }
+
+      incrementMetric("savePlan");
+      localStorage.setItem(savedPlanKey, JSON.stringify({
+        selection: currentPlan.selection,
+        pickNames: currentPlan.picks.map((pick) => pick.name)
+      }));
+
+      saveFeedback.textContent = "Saved on this device for demo testing.";
+      renderSavedPlanMeta();
+    });
+
+    function openFlow() {
+      formSection.hidden = false;
+      hideResults();
+      goToStep(0);
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function hideResults() {
+      resultsSection.hidden = true;
+      resultsSection.classList.remove("visible");
+      saveFeedback.textContent = "";
+    }
+
+    function completeFlow() {
+      const selection = getSelection();
+      if (!selection.neighborhood || !selection.time || !selection.vibe) {
+        formFeedback.textContent = "Choose one answer for all 3 questions to get your picks.";
+        return;
+      }
+
+      formFeedback.textContent = "";
+      const picks = getRecommendations(selection);
+      currentPlan = { selection, picks };
+
+      incrementMetric("getPicks");
+      incrementMetric("plansGenerated");
+
+      showResults(currentPlan);
+      resultsSection.hidden = false;
+      resultsSection.classList.add("visible");
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function goToStep(stepIndex) {
+      currentFormStep = Math.max(0, Math.min(stepIndex, formSteps.length - 1));
+      formFeedback.textContent = "";
+      refreshWizard();
+      formSteps[currentFormStep].scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hasStepSelection(stepIndex) {
+      const fieldName = stepFieldNames[stepIndex];
+      return Boolean(form.querySelector(`input[name="${fieldName}"]:checked`));
+    }
+
+    function refreshWizard() {
+      const selection = getSelection();
+
+      formSteps.forEach((step, index) => {
+        step.classList.toggle("active", index === currentFormStep);
+      });
+
+      stepCount.textContent = (currentFormStep + 1) + "/" + formSteps.length;
+      stepProgressFill.style.width = (((currentFormStep + 1) / formSteps.length) * 100) + "%";
+      stepBackButton.hidden = currentFormStep === 0;
+
+      updateSelectionPreview(selection);
+    }
+
+    function updateSelectionPreview(selection) {
+      const chips = [];
+
+      if (selection.neighborhood) {
+        chips.push(labels.neighborhood[selection.neighborhood]);
+      }
+      if (selection.time) {
+        chips.push(labels.time[selection.time]);
+      }
+      if (selection.vibe) {
+        chips.push(labels.vibe[selection.vibe]);
+      }
+
+      if (!chips.length) {
+        selectionPreview.innerHTML = '<span class="selection-chip">Nothing selected yet</span>';
+        return;
+      }
+
+      selectionPreview.innerHTML = chips.map((label) => `<span class="selection-chip">${label}</span>`).join("");
+    }
+
+    function loadAnalytics() {
+      const fallback = { getPicks: 0, savePlan: 0, goHere: 0, plansGenerated: 0 };
+
+      try {
+        const raw = localStorage.getItem(analyticsKey);
+        if (!raw) {
+          return fallback;
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...fallback,
+          ...parsed,
+          goHere: parsed.goHere ?? parsed.viewPick ?? 0
+        };
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function saveAnalytics() {
+      localStorage.setItem(analyticsKey, JSON.stringify(analytics));
+    }
+
+    function incrementMetric(metric) {
+      analytics[metric] = (analytics[metric] || 0) + 1;
+      saveAnalytics();
+      renderAnalytics();
+    }
+
+    function renderAnalytics() {
+      document.getElementById("metric-get-picks").textContent = analytics.getPicks;
+      document.getElementById("metric-save-plan").textContent = analytics.savePlan;
+      document.getElementById("metric-go-here").textContent = analytics.goHere;
+      document.getElementById("metric-plans-generated").textContent = analytics.plansGenerated;
+    }
+
+    function renderSavedPlanMeta() {
+      try {
+        const raw = localStorage.getItem(savedPlanKey);
+        if (!raw) {
+          savedPlanMeta.textContent = "No saved plan on this device yet.";
+          return;
+        }
+
+        const saved = JSON.parse(raw);
+        const neighborhood = labels.neighborhood[saved.selection.neighborhood];
+        const time = labels.time[saved.selection.time];
+        const vibe = labels.vibe[saved.selection.vibe];
+        savedPlanMeta.textContent = "Last saved plan: " + neighborhood + " / " + time + " / " + vibe + " - " + saved.pickNames.join(", ") + ".";
+      } catch (error) {
+        savedPlanMeta.textContent = "No saved plan on this device yet.";
+      }
+    }
+
+    function getSelection() {
+      const formData = new FormData(form);
+      return {
+        neighborhood: formData.get("neighborhood"),
+        time: formData.get("time"),
+        vibe: formData.get("vibe")
+      };
+    }
+
+    function getRecommendations(selection) {
+      return placeData
+        .filter((place) => place.neighborhood === selection.neighborhood)
+        .map((place) => {
+          const timeMatch = getTimePriority(place, selection.time);
+          return {
+            ...place,
+            timeMatch,
+            score: scorePlace(place, selection, timeMatch)
+          };
+        })
+        .sort((a, b) => {
+          if (b.timeMatch.rank !== a.timeMatch.rank) {
+            return b.timeMatch.rank - a.timeMatch.rank;
+          }
+          return b.score - a.score || a.name.localeCompare(b.name);
+        })
+        .slice(0, 3)
+        .map((place, index) => ({
+          ...place,
+          isEmphasized: place.timeMatch.isStrong || index === 0
+        }));
+    }
+
+    function scorePlace(place, selection, timeMatch) {
+      let score = 0;
+
+      if (place.vibes.includes(selection.vibe)) {
+        score += 120;
+      }
+
+      relatedVibes[selection.vibe].forEach((relatedVibe, index) => {
+        if (place.vibes.includes(relatedVibe)) {
+          score += 30 - (index * 4);
+        }
+      });
+
+      score += timeMatch.score;
+
+      if (selection.vibe === "after_drinks" && place.badge.toLowerCase().includes("recovery")) {
+        score += 14;
+      }
+
+      if (selection.vibe === "casual_date" && place.badge.toLowerCase().includes("date")) {
+        score += 14;
+      }
+
+      return score;
+    }
+
+    // Keep time as a first-class signal without expanding the data model.
+    function getTimePriority(place, timeKey) {
+      const fit = place.timeFit.toLowerCase();
+      const inferredLane = inferTimeLane(fit);
+      const roleIndex = timeRoleBonus[timeKey].indexOf(place.role);
+      const supportLevel = getLegacyTimeSupport(place, timeKey);
+
+      let score = supportLevel === 2 ? 86 : supportLevel === 1 ? 34 : -42;
+      if (roleIndex !== -1) {
+        score += 24 - (roleIndex * 4);
+      }
+
+      if (isStrongLaneMatch(timeKey, inferredLane)) {
+        score += 44;
+      } else if (isSoftLaneMatch(timeKey, inferredLane)) {
+        score += 14;
+      } else if (inferredLane) {
+        if (timeKey === "short" && inferredLane === "medium") {
+          score -= 18;
+        } else if (timeKey === "medium" && inferredLane === "short") {
+          score -= 22;
+        } else if ((timeKey === "long" || timeKey === "day") && inferredLane === "short") {
+          score -= 16;
+        } else {
+          score -= 10;
+        }
+      }
+
+      if (timeKey === "long" && fit.includes("late-night")) {
+        score += 18;
+      }
+      if (timeKey === "short" && fit.includes("quick")) {
+        score += 12;
+      }
+      if ((timeKey === "medium" || timeKey === "day") && (fit.includes("relaxed") || fit.includes("linger"))) {
+        score += 12;
+      }
+
+      const isStrong = supportLevel === 2 && (
+        isStrongLaneMatch(timeKey, inferredLane) ||
+        (timeKey === "short" && fit.includes("quick")) ||
+        (timeKey === "long" && (fit.includes("evening") || fit.includes("night"))) ||
+        (timeKey === "day" && (fit.includes("relaxed") || fit.includes("wander") || fit.includes("browse")))
+      );
+      const hasBadge = supportLevel > 0 && (isStrong || roleIndex !== -1);
+
+      return {
+        score,
+        rank: isStrong ? 2 : hasBadge ? 1 : 0,
+        label: hasBadge ? timeBadgeCopy[timeKey][isStrong ? "strong" : "supporting"] : "",
+        isStrong
+      };
+    }
+
+    function inferTimeLane(timeFit) {
+      if (timeFit.includes("evening") || timeFit.includes("night") || timeFit.includes("longer")) {
+        return "long";
+      }
+      if (timeFit.includes("relaxed") || timeFit.includes("linger") || timeFit.includes("browse") || timeFit.includes("wander") || timeFit.includes("longer")) {
+        return "medium";
+      }
+      if (timeFit.includes("quick") || timeFit.includes("reset") || timeFit.includes("meal") || timeFit.includes("recovery")) {
+        return "short";
+      }
+      return "";
+    }
+
+    function getLegacyTimeSupport(place, timeKey) {
+      const strongLegacy = {
+        short: ["short"],
+        medium: ["half"],
+        long: ["evening"],
+        day: ["half", "evening"]
+      };
+
+      const softLegacy = {
+        short: [],
+        medium: ["short", "evening"],
+        long: ["half"],
+        day: ["short"]
+      };
+
+      if (strongLegacy[timeKey].some((legacyKey) => place.times.includes(legacyKey))) {
+        return 2;
+      }
+      if (softLegacy[timeKey].some((legacyKey) => place.times.includes(legacyKey))) {
+        return 1;
+      }
+      return 0;
+    }
+
+    function isStrongLaneMatch(timeKey, inferredLane) {
+      const strongMatches = {
+        short: ["short"],
+        medium: ["medium"],
+        long: ["long"],
+        day: ["medium", "long"]
+      };
+
+      return strongMatches[timeKey].includes(inferredLane);
+    }
+
+    function isSoftLaneMatch(timeKey, inferredLane) {
+      const softMatches = {
+        short: [],
+        medium: ["short", "long"],
+        long: ["medium"],
+        day: ["short"]
+      };
+
+      return softMatches[timeKey].includes(inferredLane);
+    }
+
+    function legacyShowResults(plan) {
+      const neighborhoodLabel = labels.neighborhood[plan.selection.neighborhood];
+      const timeLabel = labels.time[plan.selection.time];
+      const vibeLabel = labels.vibe[plan.selection.vibe];
+
+      resultsSummary.textContent = neighborhoodLabel + " ??" + timeLabel + " ??" + vibeLabel + ". " + summaryCopy[plan.selection.vibe];
+
+      resultsGrid.innerHTML = plan.picks.map((pick) => `
+        <article class="result-card">
+          <div class="card-topline">
+            <div>
+              <div class="category-pill">${pick.category}</div>
+              <h3>${pick.name}</h3>
+            </div>
+            <div class="meta-pill">${labels.neighborhood[pick.neighborhood]}</div>
+          </div>
+          <p>${pick.description}</p>
+          <p class="why"><strong>Why this fits right now:</strong> ${pick.why}</p>
+          <div class="card-meta">
+            <span class="meta-pill">Spend ${pick.spend}</span>
+            <span class="meta-pill">${pick.timeFit}</span>
+          </div>
+          <div class="card-badges">
+            <span class="badge-pill">${pick.badge}</span>
+          </div>
+          <div class="trust-cue">${pick.trustCue}</div>
+          <button class="button ghost legacy-intent" type="button" data-pick-id="${pick.id}">Legacy intent</button>
+        </article>
+      `).join("");
+
+      itineraryText.textContent = buildItinerary(plan.picks, plan.selection);
+
+      document.querySelectorAll(".legacy-intent").forEach((button) => {
+        button.addEventListener("click", () => {
+          const pick = placeData.find((place) => place.id === button.dataset.pickId);
+          if (!pick) {
+            return;
+          }
+
+          incrementMetric("goHere");
+          openSheet(pick, plan.selection);
+        });
+      });
+    }
+
+    function buildItinerary(picks, selection) {
+      const roleOrder = itineraryRoleOrder[selection.vibe];
+      const ordered = [...picks].sort((a, b) => roleOrder.indexOf(a.role) - roleOrder.indexOf(b.role));
+      const [first, second, third] = ordered;
+
+      const openers = {
+        short: "Keep it light.",
+        half: "Use the extra time without turning it into a whole planning project.",
+        evening: "Let the night unfold gently."
+      };
+
+      const reasons = {
+        just_landed: "start somewhere easy and low-pressure while you settle into the neighborhood",
+        low_energy: "start with the least demanding stop so your energy can catch up",
+        hungry: "solve the food question early so the rest of the plan feels easy",
+        after_drinks: "begin with the most restorative stop before adding anything more social",
+        solo_wandering: "give your wandering a soft anchor before you drift into the next stop",
+        casual_date: "open with something thoughtful and easy before moving into a more memorable second stop"
+      };
+
+      const endings = {
+        short: "Finish with " + third.name + " if you still want one more local-feeling moment before your next stop.",
+        half: "Finish with " + third.name + " once you are more settled, so the plan grows naturally rather than all at once.",
+        evening: "Finish with " + third.name + " while the neighborhood still feels open and easy."
+      };
+
+      return openers[selection.time] + " Start at " + first.name + " to " + reasons[selection.vibe] + ", then move to " + second.name + " once the pace feels more comfortable. " + endings[selection.time];
+    }
+
+    function openSheet(pick, selection) {
+      sheetTitle.textContent = pick.name;
+      sheetMeta.textContent = pick.category + " ??" + labels.neighborhood[pick.neighborhood] + " ??" + pick.spend;
+      sheetBlurb.innerHTML = "<strong>Prototype snapshot:</strong> " + pick.description;
+      sheetWhy.innerHTML = "<strong>Why it works:</strong> " + pick.why;
+      sheetNext.innerHTML = "<strong>Good next move:</strong> Give this stop about " + suggestDuration(selection.time, pick.role) + " and then decide whether to continue into the next recommendation.";
+
+      pickSheet.hidden = false;
+      pickSheet.classList.add("visible");
+      document.body.classList.add("sheet-open");
+    }
+
+    function closeSheet() {
+      pickSheet.classList.remove("visible");
+      pickSheet.hidden = true;
+      document.body.classList.remove("sheet-open");
+    }
+
+    function suggestDuration(timeKey, role) {
+      if (timeKey === "short") {
+        return role === "eat" ? "35 to 45 minutes" : "30 to 40 minutes";
+      }
+      if (timeKey === "evening") {
+        return role === "nightcap" ? "60 to 90 minutes" : "45 to 70 minutes";
+      }
+      return role === "stroll" ? "40 to 60 minutes" : "50 to 75 minutes";
+    }
+
+    function showResults(plan) {
+      resultsSummary.innerHTML = "<strong>" + buildContextLine(plan.selection) + "</strong>. " + timeSummaryCopy[plan.selection.time] + " " + summaryCopy[plan.selection.vibe];
+
+      resultsGrid.innerHTML = plan.picks.map((pick) => renderCard(pick, plan.selection)).join("");
+      renderItinerary(plan.picks, plan.selection.time, plan.selection.vibe);
+
+      document.querySelectorAll(".go-here").forEach((button) => {
+        button.addEventListener("click", () => {
+          handleGoHereClick(button);
+        });
+      });
+    }
+
+    function buildContextLine(selection) {
+      return "Built for " + labels.neighborhood[selection.neighborhood] + " &middot; " + labels.time[selection.time] + " &middot; " + labels.vibe[selection.vibe];
+    }
+
+    function renderCard(pick, selection) {
+      const emphasisBadge = pick.timeMatch.label
+        ? `<span class="badge-pill emphasis">${pick.timeMatch.label}</span>`
+        : "";
+
+      return `
+        <article class="result-card${pick.isEmphasized ? " is-emphasized" : ""}">
+          <div class="card-topline">
+            <div>
+              <div class="category-pill">${pick.category}</div>
+              <h3>${pick.name}</h3>
+            </div>
+            <div class="meta-pill">${labels.neighborhood[pick.neighborhood]}</div>
+          </div>
+          <p class="card-description"><strong>Local feel:</strong> ${pick.description}</p>
+          <p class="why"><strong>Why now:</strong> ${pick.why}</p>
+          <div class="card-meta">
+            <span class="meta-pill">Spend ${pick.spend}</span>
+            <span class="meta-pill">${pick.timeFit}</span>
+          </div>
+          <div class="card-badges">
+            ${emphasisBadge}
+            <span class="badge-pill">${pick.badge}</span>
+          </div>
+          <div class="trust-cue">
+            <span class="trust-label">${getConfidenceLabel(pick, selection)}</span>
+            <span>${pick.trustCue}</span>
+          </div>
+          <button class="button ghost go-here" type="button" data-pick-id="${pick.id}">${goHereLabel}</button>
+        </article>
+      `;
+    }
+
+    function getConfidenceLabel(pick, selection) {
+      const trust = pick.trustCue.toLowerCase();
+
+      if (trust.includes("new")) {
+        return "Easy first stop";
+      }
+      if (trust.includes("solo")) {
+        return "Low-pressure choice";
+      }
+      if (trust.includes("late night") || trust.includes("after")) {
+        return "Gentle recovery move";
+      }
+      if (trust.includes("date")) {
+        return "Comfortable date move";
+      }
+      if (selection.time === "short") {
+        return "Good when you do not want to overthink";
+      }
+      return "Low-pressure choice";
+    }
+
+    // Build a compact itinerary that changes length and tone with the selected time window.
+    function renderItinerary(picks, timeKey, vibeKey) {
+      const roleOrder = itineraryRoleOrder[vibeKey];
+      const ordered = [...picks].sort((a, b) => roleOrder.indexOf(a.role) - roleOrder.indexOf(b.role));
+      const tone = itineraryToneCopy[timeKey];
+      const visibleStops = ordered.slice(0, timeKey === "short" ? 2 : 3);
+
+      itineraryCard.innerHTML = `
+        <div class="itinerary-kicker">Mini-itinerary</div>
+        <h3>${tone.title}</h3>
+        <p>${tone.description} ${getItineraryVibeTail(vibeKey, timeKey)}</p>
+        <div class="itinerary-stops">
+          ${visibleStops.map((pick, index) => `
+            <div class="itinerary-stop">
+              <span class="stop-index">${index + 1}</span>
+              <div>
+                <span class="stop-name">${tone.steps[index]} ${pick.name}</span>
+                <span class="stop-meta">${pick.category} / ${pick.timeFit} / ${pick.spend}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function getItineraryVibeTail(vibeKey, timeKey) {
+      const tails = {
+        just_landed: timeKey === "short" ? "Keep the first move easy." : "Let the neighborhood open up gradually.",
+        low_energy: "Nothing here asks too much of you.",
+        hungry: timeKey === "short" ? "Solve food early and keep moving." : "Start with food so the rest of the plan feels lighter.",
+        after_drinks: (timeKey === "long" || timeKey === "day") ? "Keep the pace gentle rather than louder." : "Recovery first, then decide if you want one more stop.",
+        solo_wandering: "Enough structure to help without making it feel overplanned.",
+        casual_date: (timeKey === "long" || timeKey === "day") ? "Good for a softer, slower pace." : "Keeps the date feeling easy rather than scripted."
+      };
+
+      return tails[vibeKey];
+    }
+
+    function handleGoHereClick(button) {
+      incrementMetric("goHere");
+      button.textContent = goodPickLabel;
+      button.disabled = true;
+      button.classList.add("is-confirmed");
+
+      window.setTimeout(() => {
+        button.textContent = goHereLabel;
+        button.disabled = false;
+        button.classList.remove("is-confirmed");
+      }, 1400);
+    }
+
+    /*
+    // Live Kakao integration: keep the current UI, replace the mock data path.
+    const kakaoResultsNote = document.getElementById("results-note");
+    const kakaoResultsMap = document.getElementById("results-map");
+
+    const kakaoNeighborhoods = {
+      hongdae: { label: "Hongdae", searchKeyword: "?띾?", center: { lat: 37.5563, lng: 126.9236 }, mapLevel: 4 },
+      itaewon: { label: "Itaewon", searchKeyword: "?댄깭??, center: { lat: 37.5347, lng: 126.9947 }, mapLevel: 4 },
+      myeongdong: { label: "Myeongdong", searchKeyword: "紐낅룞", center: { lat: 37.5636, lng: 126.9827 }, mapLevel: 4 }
+    };
+
+    const kakaoTimeBuckets = {
+      short: { radius: 1000, expandedRadius: 1600, maxRadius: 2200, itineraryStops: 2, summary: "Quick-stop picks so a short window still feels easy to use well.", itineraryTitle: "A quick 2-stop plan", itineraryDescription: "Keep it light: one strong stop and one nearby optional add-on." },
+      medium: { radius: 2200, expandedRadius: 3000, maxRadius: 3800, itineraryStops: 3, summary: "A half-day set with enough room to settle in and linger a bit.", itineraryTitle: "An easy 3-stop stretch", itineraryDescription: "Use the extra hours without pretending this is fully route-optimized." },
+      long: { radius: 3500, expandedRadius: 4500, maxRadius: 5200, itineraryStops: 4, summary: "A fuller set that can carry more of the day without feeling overplanned.", itineraryTitle: "A full-day 4-stop flow", itineraryDescription: "This is an approximate sequence built from nearby fit, not full routing." },
+      day: { radius: 5500, expandedRadius: 6500, maxRadius: 7000, itineraryStops: 4, summary: "A looser overnight arc with stronger anchors and less pressure to rush.", itineraryTitle: "A loose overnight arc", itineraryDescription: "Treat these as reliable anchors for a longer stretch, not a strict plan." }
+    };
+
+    const kakaoCategoryLabels = {
+      FD6: { label: "Restaurant", type: "eat" },
+      CE7: { label: "Cafe", type: "cafe" },
+      AT4: { label: "Attraction", type: "attraction" },
+      AD5: { label: "Stay", type: "stay" }
+    };
+
+    const kakaoVibePlans = {
+      just_landed: {
+        weights: { CE7: 34, FD6: 30, AT4: 18, AD5: 6 },
+        cardMix: ["CE7", "FD6", "AT4"],
+        itineraryMix: ["CE7", "FD6", "AT4", "CE7"],
+        keywords: [{ query: "移댄럹", categoryCode: "CE7", tag: "easy-cafe" }, { query: "?앸떦", categoryCode: "FD6", tag: "easy-meal" }, { query: "怨듭썝", categoryCode: "AT4", tag: "gentle-attraction" }],
+        fallbackKeywords: [{ query: "?붿???, categoryCode: "CE7", tag: "soft-cafe" }, { query: "釉뚮윴移?, categoryCode: "FD6", tag: "casual-meal" }]
+      },
+      low_energy: {
+        weights: { CE7: 34, AT4: 26, FD6: 18, AD5: 4 },
+        cardMix: ["CE7", "AT4", "FD6"],
+        itineraryMix: ["CE7", "AT4", "FD6", "CE7"],
+        keywords: [{ query: "?붿???移댄럹", categoryCode: "CE7", tag: "calm-cafe" }, { query: "怨듭썝", categoryCode: "AT4", tag: "quiet-attraction" }, { query: "?곗콉", categoryCode: "AT4", tag: "easy-walk" }],
+        fallbackKeywords: [{ query: "李?, categoryCode: "CE7", tag: "tea-stop" }, { query: "?꾩떆", categoryCode: null, tag: "slow-culture" }]
+      },
+      hungry: {
+        weights: { FD6: 42, CE7: 18, AT4: 12, AD5: 2 },
+        cardMix: ["FD6", "CE7", "AT4"],
+        itineraryMix: ["FD6", "CE7", "AT4", "FD6"],
+        keywords: [{ query: "留쏆쭛", categoryCode: "FD6", tag: "food-first" }, { query: "?앸떦", categoryCode: "FD6", tag: "restaurant" }, { query: "移댄럹", categoryCode: "CE7", tag: "dessert-or-break" }],
+        fallbackKeywords: [{ query: "援?갈", categoryCode: "FD6", tag: "comfort-food" }, { query: "留뚮몢", categoryCode: "FD6", tag: "quick-bite" }]
+      },
+      after_drinks: {
+        weights: { FD6: 40, CE7: 22, AT4: 10, AD5: 2 },
+        cardMix: ["FD6", "CE7", "AT4"],
+        itineraryMix: ["FD6", "CE7", "AT4", "FD6"],
+        keywords: [{ query: "?댁옣", categoryCode: "FD6", tag: "recovery-food" }, { query: "援?갈", categoryCode: "FD6", tag: "comfort-food" }, { query: "移댄럹", categoryCode: "CE7", tag: "quiet-reset" }],
+        fallbackKeywords: [{ query: "二?, categoryCode: "FD6", tag: "soft-meal" }, { query: "?곗콉", categoryCode: "AT4", tag: "gentle-walk" }]
+      },
+      solo_wandering: {
+        weights: { CE7: 28, AT4: 30, FD6: 14, AD5: 3 },
+        cardMix: ["CE7", "AT4", "FD6"],
+        itineraryMix: ["CE7", "AT4", "FD6", "CE7"],
+        keywords: [{ query: "移댄럹", categoryCode: "CE7", tag: "solo-cafe" }, { query: "?꾩떆", categoryCode: null, tag: "quiet-attraction" }, { query: "?곗콉", categoryCode: "AT4", tag: "flexible-walk" }],
+        fallbackKeywords: [{ query: "?쒖젏", categoryCode: null, tag: "bookish-stop" }, { query: "怨듭썝", categoryCode: "AT4", tag: "scenic-stop" }]
+      },
+      casual_date: {
+        weights: { FD6: 28, CE7: 30, AT4: 24, AD5: 5 },
+        cardMix: ["FD6", "CE7", "AT4"],
+        itineraryMix: ["FD6", "CE7", "AT4", "CE7"],
+        keywords: [{ query: "?덉뒪?좊옉", categoryCode: "FD6", tag: "date-meal" }, { query: "移댄럹", categoryCode: "CE7", tag: "date-cafe" }, { query: "?곗콉", categoryCode: "AT4", tag: "date-walk" }],
+        fallbackKeywords: [{ query: "?붿???, categoryCode: "CE7", tag: "dessert-stop" }, { query: "?꾩떆", categoryCode: null, tag: "date-attraction" }]
+      }
+    };
+
+    const kakaoItineraryTails = {
+      just_landed: "Start with the easiest first move and let the rest stay flexible.",
+      low_energy: "Nothing here assumes you want a packed or noisy sequence.",
+      hungry: "Food usually makes the first stop, then the pace can soften.",
+      after_drinks: "Keep the sequence calm and recovery-friendly rather than louder.",
+      solo_wandering: "This stays flexible enough to wander off-script if you want to.",
+      casual_date: "This keeps the flow pleasant and low-pressure instead of over-scripted."
+    };
+
+    const kakaoState = {
+      readyPromise: null,
+      map: null,
+      places: null,
+      markers: new Map(),
+      infoWindow: null,
+      activePlaceId: "",
+      currentPlaces: []
+    };
+
+    function openFlow() {
+      formSection.hidden = false;
+      hideResults();
+      goToStep(0);
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      void warmKakaoSdk();
+    }
+
+    function hideResults() {
+      resultsSection.hidden = true;
+      resultsSection.classList.remove("visible");
+      saveFeedback.textContent = "";
+      kakaoResultsNote.hidden = true;
+    }
+
+    async function completeFlow() {
+      const selection = getSelection();
+      if (!selection.neighborhood || !selection.time || !selection.vibe) {
+        formFeedback.textContent = "Choose one answer for all 3 questions to get your picks.";
+        return;
+      }
+
+      try {
+        formFeedback.textContent = "Finding nearby Kakao places...";
+        const livePlan = await buildLiveKakaoPlan(selection);
+        currentPlan = livePlan;
+        incrementMetric("getPicks");
+        incrementMetric("plansGenerated");
+        formFeedback.textContent = "";
+        showResults(livePlan);
+        resultsSection.hidden = false;
+        resultsSection.classList.add("visible");
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        formFeedback.textContent = error instanceof Error ? error.message : "We could not load Kakao place results right now. Please try again.";
+      }
+    }
+
+    async function warmKakaoSdk() {
+      try {
+        await ensureKakaoSdkReady();
+      } catch (error) {
+        // Surface setup issues only when the user explicitly asks for results.
+      }
+    }
+
+    function ensureKakaoSdkReady() {
+      if (kakaoState.readyPromise) {
+        return kakaoState.readyPromise;
+      }
+
+      const jsKey = (window.NIRO_CONFIG && window.NIRO_CONFIG.kakaoJavaScriptKey) || "";
+      if (!jsKey) {
+        return Promise.reject(new Error("Kakao Maps is not configured. Set NIRO_KAKAO_JAVASCRIPT_KEY and run the local server."));
+      }
+
+      kakaoState.readyPromise = new Promise((resolve, reject) => {
+        if (window.kakao && window.kakao.maps && window.kakao.maps.services) {
+          kakaoState.places = new window.kakao.maps.services.Places();
+          resolve(window.kakao);
+          return;
+        }
+
+        const existing = document.querySelector('script[data-kakao-sdk="true"]');
+        if (existing) {
+          existing.addEventListener("load", onLoad, { once: true });
+          existing.addEventListener("error", () => reject(new Error("Kakao Maps SDK failed to load.")), { once: true });
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=" + encodeURIComponent(jsKey);
+        script.async = true;
+        script.dataset.kakaoSdk = "true";
+        script.addEventListener("load", onLoad, { once: true });
+        script.addEventListener("error", () => reject(new Error("Kakao Maps SDK failed to load.")), { once: true });
+        document.head.appendChild(script);
+
+        function onLoad() {
+          window.kakao.maps.load(() => {
+            kakaoState.places = new window.kakao.maps.services.Places();
+            resolve(window.kakao);
+          });
+        }
+      });
+
+      return kakaoState.readyPromise;
+    }
+
+    async function buildLiveKakaoPlan(selection) {
+      await ensureKakaoSdkReady();
+
+      const searchState = await searchLivePlaces(selection);
+      const rankedCandidates = rankLiveCandidates(searchState.candidates, selection);
+      const cardPlaces = selectLiveCardPlaces(rankedCandidates, selection);
+
+      if (!cardPlaces.length) {
+        throw new Error("We could not find a strong nearby set right now. Please try another vibe or neighborhood.");
+      }
+
+      return {
+        selection,
+        picks: cardPlaces.map((place) => ({ ...place, name: place.placeName })),
+        itineraryPlaces: buildLiveItinerary(rankedCandidates, cardPlaces, selection),
+        note: buildLiveResultsNote(searchState, cardPlaces),
+        rankedCandidates
+      };
+    }
+
+    async function searchLivePlaces(selection) {
+      const timeConfig = kakaoTimeBuckets[selection.time];
+      const vibePlan = kakaoVibePlans[selection.vibe];
+      const primaryCategories = unique([...Object.keys(vibePlan.weights), ...(selection.time === "day" ? ["AD5"] : [])]).filter((code) => code !== "AD5" || selection.time === "day");
+
+      let candidates = await runLiveSearchBatch(selection, {
+        radius: timeConfig.radius,
+        categoryCodes: primaryCategories,
+        keywordSpecs: vibePlan.keywords.slice(0, 3),
+        stage: "primary"
+      });
+
+      const meta = { usedExpandedRadius: false, keywordFallback: false };
+
+      if (candidates.length < 12 || !hasLiveCoverage(candidates, vibePlan.cardMix)) {
+        meta.usedExpandedRadius = true;
+        candidates = dedupeLiveCandidates([
+          ...candidates,
+          ...await runLiveSearchBatch(selection, {
+            radius: timeConfig.expandedRadius,
+            categoryCodes: unique(["FD6", "CE7", "AT4", ...(selection.time === "day" ? ["AD5"] : [])]),
+            keywordSpecs: [...vibePlan.keywords, ...vibePlan.fallbackKeywords],
+            stage: "expanded"
+          })
+        ]);
+      }
+
+      if (candidates.length < 8 || !hasLiveCoverage(candidates, vibePlan.cardMix.slice(0, 2))) {
+        meta.keywordFallback = true;
+        candidates = dedupeLiveCandidates([
+          ...candidates,
+          ...await runLiveSearchBatch(selection, {
+            radius: timeConfig.maxRadius,
+            categoryCodes: [],
+            keywordSpecs: buildGenericFallbackQueries(selection),
+            stage: "keyword-fallback"
+          })
+        ]);
+      }
+
+      return { candidates, ...meta };
+    }
+
+    async function runLiveSearchBatch(selection, batch) {
+      const neighborhood = kakaoNeighborhoods[selection.neighborhood];
+      const center = neighborhood.center;
+
+      const categoryTasks = batch.categoryCodes.map((categoryCode) =>
+        liveCategorySearch(categoryCode, center, batch.radius).then((results) =>
+          results.map((result) => normalizeLivePlace(result, selection, {
+            source: "category",
+            radius: batch.radius,
+            categoryCode,
+            stage: batch.stage
+          }))
+        )
+      );
+
+      const keywordTasks = batch.keywordSpecs.map((spec) =>
+        liveKeywordSearch(neighborhood.searchKeyword + " " + spec.query, center, batch.radius, spec.categoryCode).then((results) =>
+          results.map((result) => normalizeLivePlace(result, selection, {
+            source: "keyword",
+            radius: batch.radius,
+            categoryCode: spec.categoryCode,
+            tag: spec.tag,
+            query: spec.query,
+            stage: batch.stage
+          }))
+        )
+      );
+
+      const settled = await Promise.all([...categoryTasks, ...keywordTasks]);
+      return dedupeLiveCandidates(settled.flat());
+    }
+
+    function liveCategorySearch(categoryCode, center, radius) {
+      return new Promise((resolve) => {
+        kakaoState.places.categorySearch(
+          categoryCode,
+          (data, status) => {
+            if (status === window.kakao.maps.services.Status.OK) {
+              resolve(data);
+              return;
+            }
+            resolve([]);
+          },
+          {
+            location: new window.kakao.maps.LatLng(center.lat, center.lng),
+            radius,
+            sort: window.kakao.maps.services.SortBy.DISTANCE,
+            size: 15
+          }
+        );
+      });
+    }
+
+    function liveKeywordSearch(query, center, radius, categoryCode) {
+      return new Promise((resolve) => {
+        const options = {
+          location: new window.kakao.maps.LatLng(center.lat, center.lng),
+          radius,
+          sort: window.kakao.maps.services.SortBy.DISTANCE,
+          size: 15
+        };
+
+        if (categoryCode) {
+          options.category_group_code = categoryCode;
+        }
+
+        kakaoState.places.keywordSearch(query, (data, status) => {
+          if (status === window.kakao.maps.services.Status.OK) {
+            resolve(data);
+            return;
+          }
+          resolve([]);
+        }, options);
+      });
+    }
+
+    function normalizeLivePlace(raw, selection, meta) {
+      const center = kakaoNeighborhoods[selection.neighborhood].center;
+      const lat = Number(raw.y);
+      const lng = Number(raw.x);
+      const distance = raw.distance ? Number(raw.distance) : Math.round(getLiveDistance(center.lat, center.lng, lat, lng));
+      const categoryGroupCode = raw.category_group_code || meta.categoryCode || inferLiveCategoryGroup(raw);
+      const categoryLabel = getLiveCategoryLabel(categoryGroupCode, raw.category_name);
+      const primaryType = getLivePrimaryType(categoryGroupCode, raw.category_name);
+
+      return {
+        id: raw.id || buildLiveDedupeKey(raw),
+        placeName: raw.place_name,
+        categoryName: raw.category_name || categoryLabel,
+        categoryGroupCode,
+        categoryLabel,
+        primaryType,
+        addressName: raw.address_name || "",
+        roadAddressName: raw.road_address_name || "",
+        addressLine: raw.road_address_name || raw.address_name || "Address unavailable",
+        x: lng,
+        y: lat,
+        placeUrl: raw.place_url || "",
+        phone: raw.phone || "",
+        distance,
+        query: meta.query || "",
+        tag: meta.tag || "",
+        source: meta.source,
+        stage: meta.stage,
+        radius: meta.radius,
+        score: 0,
+        dedupeKey: buildLiveDedupeKey(raw)
+      };
+    }
+
+    function rankLiveCandidates(candidates, selection) {
+      return dedupeLiveCandidates(
+        candidates
+          .map((candidate) => ({
+            ...candidate,
+            score: scoreLiveCandidate(candidate, selection)
+          }))
+          .sort((a, b) => b.score - a.score || a.distance - b.distance || a.placeName.localeCompare(b.placeName))
+      );
+    }
+
+    // Ranking balances vibe/category fit, distance, and whether a place can help form a sensible sequence.
+    function scoreLiveCandidate(candidate, selection) {
+      const vibePlan = kakaoVibePlans[selection.vibe];
+      const timeConfig = kakaoTimeBuckets[selection.time];
+      const text = (candidate.placeName + " " + candidate.categoryName).toLowerCase();
+
+      let score = 0;
+      score += vibePlan.weights[candidate.categoryGroupCode] || 10;
+      score += getLiveDistanceScore(candidate.distance, timeConfig.radius, timeConfig.maxRadius);
+      score += candidate.source === "category" ? 6 : 2;
+      score += candidate.roadAddressName ? 2 : 0;
+
+      if (selection.time === "short" && candidate.distance <= 700) {
+        score += 10;
+      }
+      if (selection.time === "day" && candidate.categoryGroupCode === "AD5") {
+        score += 12;
+      }
+      if (selection.vibe === "hungry" && candidate.primaryType === "eat") {
+        score += 12;
+      }
+      if (selection.vibe === "casual_date" && (candidate.primaryType === "cafe" || candidate.primaryType === "attraction")) {
+        score += 8;
+      }
+      if (selection.vibe === "solo_wandering" && (candidate.primaryType === "cafe" || candidate.primaryType === "attraction")) {
+        score += 8;
+      }
+      if (selection.vibe === "just_landed" && candidate.distance <= 900) {
+        score += 8;
+      }
+      if (selection.vibe === "low_energy" && candidate.distance <= 1200) {
+        score += 8;
+      }
+
+      if (text.includes("?댁옣") || text.includes("援?갈") || text.includes("二?) || text.includes("?ㅻ쟻??)) {
+        score += selection.vibe === "after_drinks" ? 14 : 4;
+      }
+      if (text.includes("?붿???) || text.includes("踰좎씠而ㅻ━") || text.includes("李?)) {
+        score += selection.vibe === "low_energy" ? 10 : 3;
+      }
+      if (text.includes("怨듭썝") || text.includes("?곗콉") || text.includes("?꾨쭩")) {
+        score += candidate.primaryType === "attraction" ? 7 : 3;
+      }
+      if (text.includes("?쒖젏") || text.includes("?꾩떆") || text.includes("媛ㅻ윭由?)) {
+        score += selection.vibe === "solo_wandering" ? 10 : 4;
+      }
+
+      return score;
+    }
+
+    function selectLiveCardPlaces(rankedCandidates, selection) {
+      const vibePlan = kakaoVibePlans[selection.vibe];
+      const selected = [];
+
+      vibePlan.cardMix.forEach((desiredCode) => {
+        const match = pickLiveCandidate(rankedCandidates, selected, (candidate) => candidate.categoryGroupCode === desiredCode);
+        if (match) {
+          selected.push(match);
+        }
+      });
+
+      while (selected.length < 3) {
+        const fallback = pickLiveCandidate(rankedCandidates, selected, () => true, {
+          allowSameType: selection.vibe === "hungry"
+        });
+        if (!fallback) {
+          break;
+        }
+        selected.push(fallback);
+      }
+
+      return selected.slice(0, 3);
+    }
+
+    function buildLiveItinerary(rankedCandidates, cardPlaces, selection) {
+      const stopCount = kakaoTimeBuckets[selection.time].itineraryStops;
+      const vibePlan = kakaoVibePlans[selection.vibe];
+      const pool = dedupeLiveCandidates([...cardPlaces, ...rankedCandidates]);
+      const itinerary = [];
+
+      vibePlan.itineraryMix.forEach((desiredCode) => {
+        if (itinerary.length >= stopCount) {
+          return;
+        }
+
+        const match = pickLiveCandidate(pool, itinerary, (candidate) => candidate.categoryGroupCode === desiredCode, {
+          allowSameType: selection.time === "day"
+        });
+        if (match) {
+          itinerary.push(match);
+        }
+      });
+
+      while (itinerary.length < stopCount) {
+        const filler = pickLiveCandidate(pool, itinerary, () => true, {
+          allowSameType: selection.time === "day"
+        });
+        if (!filler) {
+          break;
+        }
+        itinerary.push(filler);
+      }
+
+      return orderLiveItinerary(itinerary, selection);
+    }
+
+    function pickLiveCandidate(candidates, selected, predicate, options = {}) {
+      for (const candidate of candidates) {
+        if (!predicate(candidate)) {
+          continue;
+        }
+        if (selected.some((item) => isLiveDuplicate(item, candidate))) {
+          continue;
+        }
+        if (!options.allowSameType && selected.filter((item) => item.primaryType === candidate.primaryType).length >= 2) {
+          continue;
+        }
+        return candidate;
+      }
+
+      return null;
+    }
+
+    function orderLiveItinerary(stops, selection) {
+      const priority = {
+        just_landed: ["cafe", "eat", "attraction", "stay"],
+        low_energy: ["cafe", "attraction", "eat", "stay"],
+        hungry: ["eat", "cafe", "attraction", "stay"],
+        after_drinks: ["eat", "cafe", "attraction", "stay"],
+        solo_wandering: ["cafe", "attraction", "eat", "stay"],
+        casual_date: ["eat", "cafe", "attraction", "stay"]
+      }[selection.vibe];
+
+      return [...stops].sort((a, b) => {
+        const priorityDelta = priority.indexOf(a.primaryType) - priority.indexOf(b.primaryType);
+        if (priorityDelta !== 0) {
+          return priorityDelta;
+        }
+        return a.distance - b.distance;
+      });
+    }
+
+    function buildLiveResultsNote(searchState, picks) {
+      if (!picks.length) {
+        return "We could not find a strong nearby set right now. Try another moment.";
+      }
+      if (searchState.keywordFallback || searchState.usedExpandedRadius || picks.length < 3) {
+        return "We found a lighter set of nearby picks for this moment.";
+      }
+      return "";
+    }
+
+    function showResults(plan) {
+      const timeConfig = kakaoTimeBuckets[plan.selection.time];
+      resultsSummary.innerHTML = "<strong>" + buildContextLine(plan.selection) + "</strong>. " + timeConfig.summary + " " + summaryCopy[plan.selection.vibe];
+
+      kakaoResultsNote.textContent = plan.note;
+      kakaoResultsNote.hidden = !plan.note;
+
+      resultsGrid.innerHTML = plan.picks.map((pick, index) => renderCard({ ...pick, isEmphasized: index === 0 }, plan.selection)).join("");
+      renderItinerary(plan.itineraryPlaces, plan.selection.time, plan.selection.vibe);
+      renderLiveMap(plan.picks, plan.selection.neighborhood);
+
+      document.querySelectorAll(".result-card").forEach((card) => {
+        card.addEventListener("click", (event) => {
+          const target = event.target;
+          if (target instanceof HTMLAnchorElement || target instanceof HTMLButtonElement) {
+            return;
+          }
+
+          setActiveLivePlace(card.dataset.placeId, { panToMarker: true, scrollCard: false });
+        });
+      });
+
+      document.querySelectorAll(".go-here").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          handleGoHereClick(button);
+          setActiveLivePlace(button.dataset.placeId, { panToMarker: true, scrollCard: false });
+        });
+      });
+
+      if (plan.picks[0]) {
+        setActiveLivePlace(plan.picks[0].id, { panToMarker: false, scrollCard: false });
+      }
+    }
+
+    function renderCard(pick, selection) {
+      const kakaoLink = pick.placeUrl
+        ? `<a class="card-link" href="${escapeLive(pick.placeUrl)}" target="_blank" rel="noopener noreferrer">Open in Kakao Map</a>`
+        : "";
+
+      return `
+        <article class="result-card${pick.isEmphasized ? " is-emphasized" : ""}" data-place-id="${pick.id}">
+          <div class="card-topline">
+            <div>
+              <div class="category-pill">${escapeLive(pick.categoryLabel)}</div>
+              <h3>${escapeLive(pick.placeName)}</h3>
+            </div>
+            <div class="meta-pill">${pick.distance ? pick.distance + "m away" : "Nearby"}</div>
+          </div>
+          <p class="card-address">${escapeLive(pick.addressLine)}</p>
+          <p class="why"><strong>Why this fits now:</strong> ${escapeLive(buildLiveWhy(pick, selection))}</p>
+          <div class="card-badges">
+            <span class="badge-pill">${escapeLive(getConfidenceLabel(pick, selection))}</span>
+          </div>
+          <div class="trust-cue">
+            <span class="trust-label">Context fit</span>
+            <span>${escapeLive(buildLiveTrustCue(pick, selection))}</span>
+          </div>
+          <div class="card-actions">
+            <button class="button ghost go-here" type="button" data-place-id="${pick.id}">${goHereLabel}</button>
+            ${kakaoLink}
+          </div>
+        </article>
+      `;
+    }
+
+    function getConfidenceLabel(pick, selection) {
+      if (pick.distance <= 700) {
+        return "Easy first stop";
+      }
+      if (selection.vibe === "low_energy") {
+        return "Low-pressure choice";
+      }
+      if (selection.vibe === "solo_wandering") {
+        return "Good solo stop";
+      }
+      if (selection.vibe === "casual_date") {
+        return "Comfortable date move";
+      }
+      return "Good nearby fit";
+    }
+
+    function buildLiveWhy(pick, selection) {
+      const neighborhoodLabel = labels.neighborhood[selection.neighborhood];
+      const distanceTone = pick.distance <= 700
+        ? "Very close to " + neighborhoodLabel
+        : pick.distance <= 1500
+          ? "Within easy reach of " + neighborhoodLabel
+          : "A workable stop from " + neighborhoodLabel;
+
+      if (selection.vibe === "hungry" && pick.primaryType === "eat") {
+        return distanceTone + " and strong as a food-first stop.";
+      }
+      if (selection.vibe === "just_landed" && (pick.primaryType === "cafe" || pick.primaryType === "eat")) {
+        return distanceTone + " and easy to start with when you want a low-friction first move.";
+      }
+      if (selection.vibe === "low_energy") {
+        return distanceTone + " and easier than committing to something louder or farther out.";
+      }
+      if (selection.vibe === "after_drinks" && pick.primaryType === "eat") {
+        return distanceTone + " and useful if recovery matters more than momentum.";
+      }
+      if (selection.vibe === "solo_wandering") {
+        return distanceTone + " and flexible enough to drop into without overplanning.";
+      }
+      if (selection.vibe === "casual_date") {
+        return distanceTone + " and works for a calm, low-pressure sequence.";
+      }
+      return distanceTone + " and a sensible fit for this moment.";
+    }
+
+    function buildLiveTrustCue(pick, selection) {
+      if (pick.distance <= 600) {
+        return "Easy first stop if you want something close by.";
+      }
+      if (selection.vibe === "solo_wandering") {
+        return "Works well if you want a flexible solo stop.";
+      }
+      if (selection.vibe === "casual_date") {
+        return "Comfortable choice if you want the plan to stay easy.";
+      }
+      if (selection.vibe === "after_drinks") {
+        return "Good when you want the next move to feel calmer.";
+      }
+      return "Low-pressure choice for this part of the neighborhood.";
+    }
+
+    function renderItinerary(stops, timeKey, vibeKey) {
+      const timeConfig = kakaoTimeBuckets[timeKey];
+
+      itineraryCard.innerHTML = `
+        <div class="itinerary-kicker">Mini-itinerary</div>
+        <h3>${escapeLive(timeConfig.itineraryTitle)}</h3>
+        <p>${escapeLive(timeConfig.itineraryDescription + " " + kakaoItineraryTails[vibeKey])}</p>
+        <div class="itinerary-stops">
+          ${stops.map((pick, index) => `
+            <div class="itinerary-stop">
+              <span class="stop-index">${index + 1}</span>
+              <div>
+                <span class="stop-name">${escapeLive(getLiveItineraryLabel(index, timeKey) + " " + pick.placeName)}</span>
+                <span class="stop-meta">${escapeLive(pick.categoryLabel)} / ${pick.distance ? pick.distance + "m" : "Nearby"}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function getLiveItineraryLabel(index, timeKey) {
+      const labelsByTime = {
+        short: ["Start at", "Optional next stop:"],
+        medium: ["Start at", "Then move to", "Finish with"],
+        long: ["Start at", "Then move to", "Later, head to", "Optional finish:"],
+        day: ["Start at", "Then move to", "Later, keep", "Optional overnight anchor:"]
+      };
+
+      return labelsByTime[timeKey][index] || "Then";
+    }
+
+    function renderLiveMap(places, neighborhoodKey) {
+      if (!(window.kakao && window.kakao.maps)) {
+        return;
+      }
+
+      const neighborhood = kakaoNeighborhoods[neighborhoodKey];
+      const center = new window.kakao.maps.LatLng(neighborhood.center.lat, neighborhood.center.lng);
+
+      if (!kakaoState.map) {
+        kakaoState.map = new window.kakao.maps.Map(kakaoResultsMap, {
+          center,
+          level: neighborhood.mapLevel
+        });
+        kakaoState.infoWindow = new window.kakao.maps.InfoWindow({ zIndex: 2 });
+      } else {
+        kakaoState.map.relayout();
+        kakaoState.map.setCenter(center);
+      }
+
+      clearLiveMarkers();
+      kakaoState.currentPlaces = places;
+
+      const bounds = new window.kakao.maps.LatLngBounds();
+      places.forEach((place) => {
+        const position = new window.kakao.maps.LatLng(place.y, place.x);
+        const marker = new window.kakao.maps.Marker({
+          position,
+          title: place.placeName,
+          image: createLiveMarkerImage(false)
+        });
+
+        marker.setMap(kakaoState.map);
+        bounds.extend(position);
+        kakaoState.markers.set(place.id, marker);
+
+        window.kakao.maps.event.addListener(marker, "click", () => {
+          setActiveLivePlace(place.id, { panToMarker: true, scrollCard: true });
+        });
+      });
+
+      if (places.length === 1) {
+        kakaoState.map.setCenter(new window.kakao.maps.LatLng(places[0].y, places[0].x));
+        kakaoState.map.setLevel(4);
+      } else if (places.length > 1) {
+        kakaoState.map.setBounds(bounds);
+      }
+    }
+
+    function clearLiveMarkers() {
+      kakaoState.markers.forEach((marker) => marker.setMap(null));
+      kakaoState.markers.clear();
+      if (kakaoState.infoWindow) {
+        kakaoState.infoWindow.close();
+      }
+    }
+
+    function setActiveLivePlace(placeId, options = {}) {
+      kakaoState.activePlaceId = placeId;
+
+      document.querySelectorAll(".result-card").forEach((card) => {
+        card.classList.toggle("is-active", card.dataset.placeId === placeId);
+      });
+
+      kakaoState.markers.forEach((marker, markerId) => {
+        marker.setImage(createLiveMarkerImage(markerId === placeId));
+        marker.setZIndex(markerId === placeId ? 3 : 1);
+      });
+
+      const place = kakaoState.currentPlaces.find((item) => item.id === placeId);
+      const marker = kakaoState.markers.get(placeId);
+      if (!place || !marker) {
+        return;
+      }
+
+      kakaoState.infoWindow.setContent(
+        '<div style="padding:8px 10px;font-size:12px;line-height:1.4;">' +
+        escapeLive(place.placeName) +
+        "<br>" +
+        escapeLive(place.categoryLabel) +
+        "</div>"
+      );
+      kakaoState.infoWindow.open(kakaoState.map, marker);
+
+      if (options.panToMarker) {
+        kakaoState.map.panTo(marker.getPosition());
+      }
+
+      if (options.scrollCard) {
+        const card = document.querySelector(`.result-card[data-place-id="${placeId}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    function createLiveMarkerImage(isActive) {
+      const fill = isActive ? "%23154d4a" : "%231f6b67";
+      const svg = "data:image/svg+xml;charset=UTF-8," +
+        "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'>" +
+        "<path fill='" + fill + "' d='M18 2C10.27 2 4 8.27 4 16c0 10.27 14 28 14 28s14-17.73 14-28C32 8.27 25.73 2 18 2z'/>" +
+        "<circle fill='white' cx='18' cy='16' r='6'/>" +
+        "</svg>";
+
+      return new window.kakao.maps.MarkerImage(svg, new window.kakao.maps.Size(36, 48), {
+        offset: new window.kakao.maps.Point(18, 46)
+      });
+    }
+
+    function buildGenericFallbackQueries(selection) {
+      const queries = [
+        { query: "移댄럹", categoryCode: "CE7", tag: "broad-cafe" },
+        { query: "?앸떦", categoryCode: "FD6", tag: "broad-food" },
+        { query: "怨듭썝", categoryCode: "AT4", tag: "broad-attraction" },
+        { query: "?꾩떆", categoryCode: null, tag: "broad-culture" }
+      ];
+
+      if (selection.time === "day") {
+        queries.push({ query: "?숈냼", categoryCode: "AD5", tag: "broad-stay" });
+      }
+
+      return queries;
+    }
+
+    function hasLiveCoverage(candidates, desiredCodes) {
+      return desiredCodes.every((code) => candidates.some((candidate) => candidate.categoryGroupCode === code));
+    }
+
+    function dedupeLiveCandidates(candidates) {
+      const seen = new Map();
+
+      candidates.forEach((candidate) => {
+        const key = candidate.dedupeKey || candidate.id;
+        const existing = seen.get(key);
+        if (!existing || candidate.score > existing.score) {
+          seen.set(key, candidate);
+        }
+      });
+
+      return Array.from(seen.values());
+    }
+
+    function isLiveDuplicate(a, b) {
+      if (a.id === b.id || a.dedupeKey === b.dedupeKey) {
+        return true;
+      }
+      return normalizeLiveText(a.placeName) === normalizeLiveText(b.placeName) && Math.abs(a.distance - b.distance) < 120;
+    }
+
+    function inferLiveCategoryGroup(raw) {
+      const text = (raw.category_name || "").toLowerCase();
+      if (text.includes("?숇컯") || text.includes("?명뀛") || text.includes("寃뚯뒪?명븯?곗뒪")) {
+        return "AD5";
+      }
+      if (text.includes("移댄럹") || text.includes("而ㅽ뵾") || text.includes("?붿???)) {
+        return "CE7";
+      }
+      if (text.includes("愿愿?) || text.includes("怨듭썝") || text.includes("?꾩떆") || text.includes("臾명솕")) {
+        return "AT4";
+      }
+      return "FD6";
+    }
+
+    function getLiveCategoryLabel(categoryGroupCode, categoryName) {
+      if (kakaoCategoryLabels[categoryGroupCode]) {
+        return kakaoCategoryLabels[categoryGroupCode].label;
+      }
+
+      const text = (categoryName || "").toLowerCase();
+      if (text.includes("移댄럹") || text.includes("?붿???)) {
+        return "Cafe";
+      }
+      if (text.includes("?숇컯") || text.includes("?명뀛")) {
+        return "Stay";
+      }
+      if (text.includes("怨듭썝") || text.includes("?꾩떆") || text.includes("愿愿?)) {
+        return "Attraction";
+      }
+      return "Restaurant";
+    }
+
+    function getLivePrimaryType(categoryGroupCode, categoryName) {
+      if (kakaoCategoryLabels[categoryGroupCode]) {
+        return kakaoCategoryLabels[categoryGroupCode].type;
+      }
+
+      const text = (categoryName || "").toLowerCase();
+      if (text.includes("移댄럹") || text.includes("?붿???)) {
+        return "cafe";
+      }
+      if (text.includes("?숇컯") || text.includes("?명뀛")) {
+        return "stay";
+      }
+      if (text.includes("怨듭썝") || text.includes("?꾩떆") || text.includes("愿愿?)) {
+        return "attraction";
+      }
+      return "eat";
+    }
+
+    function getLiveDistanceScore(distance, baseRadius, maxRadius) {
+      if (!distance) {
+        return 0;
+      }
+
+      const softMax = Math.max(baseRadius, maxRadius);
+      const normalized = Math.max(0, 1 - (distance / softMax));
+      return Math.round(normalized * 32);
+    }
+
+    function buildLiveDedupeKey(raw) {
+      return normalizeLiveText((raw.place_name || "") + "|" + (raw.road_address_name || raw.address_name || ""));
+    }
+
+    function normalizeLiveText(value) {
+      return String(value || "").toLowerCase().replace(/[^a-z0-9\u3131-\u318e\uac00-\ud7a3]/g, "");
+    }
+
+    function getLiveDistance(lat1, lng1, lat2, lng2) {
+      const toRad = (value) => (value * Math.PI) / 180;
+      const earthRadius = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return earthRadius * c;
+    }
+
+    function unique(values) {
+      return Array.from(new Set(values.filter(Boolean)));
+    }
+
+    function escapeLive(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    */
+    // ASCII-safe live config overrides. These avoid relying on the legacy mock data or any mojibake in the script.
+    const liveNeighborhoods = {
+      hongdae: { label: "Hongdae", keyword: "\uD64D\uB300", center: { lat: 37.5563, lng: 126.9236 }, mapLevel: 4 },
+      itaewon: { label: "Itaewon", keyword: "\uC774\uD0DC\uC6D0", center: { lat: 37.5347, lng: 126.9947 }, mapLevel: 4 },
+      myeongdong: { label: "Myeongdong", keyword: "\uBA85\uB3D9", center: { lat: 37.5636, lng: 126.9827 }, mapLevel: 4 }
+    };
+
+    const liveTimeBuckets = {
+      short: { radius: 1000, expandedRadius: 1600, maxRadius: 2200, itineraryStops: 2, summary: "Quick-stop picks so a short window still feels easy to use well.", itineraryTitle: "A quick 2-stop plan", itineraryDescription: "Keep it light: one strong stop and one nearby optional add-on." },
+      medium: { radius: 2200, expandedRadius: 3000, maxRadius: 3800, itineraryStops: 3, summary: "A half-day set with enough room to settle in and linger a bit.", itineraryTitle: "An easy 3-stop stretch", itineraryDescription: "Use the extra hours without pretending this is fully route-optimized." },
+      long: { radius: 3500, expandedRadius: 4500, maxRadius: 5200, itineraryStops: 4, summary: "A fuller set that can carry more of the day without feeling overplanned.", itineraryTitle: "A full-day 4-stop flow", itineraryDescription: "This is an approximate sequence built from nearby fit, not full routing." },
+      day: { radius: 5500, expandedRadius: 6500, maxRadius: 7000, itineraryStops: 4, summary: "A looser overnight arc with stronger anchors and less pressure to rush.", itineraryTitle: "A loose overnight arc", itineraryDescription: "Treat these as reliable anchors for a longer stretch, not a strict plan." }
+    };
+
+    const liveCategoryMeta = {
+      FD6: { label: "Restaurant", type: "eat" },
+      CE7: { label: "Cafe", type: "cafe" },
+      AT4: { label: "Attraction", type: "attraction" },
+      AD5: { label: "Stay", type: "stay" }
+    };
+
+    const liveVibePlans = {
+      just_landed: { weights: { CE7: 34, FD6: 30, AT4: 18, AD5: 6 }, cardMix: ["CE7", "FD6", "AT4"], itineraryMix: ["CE7", "FD6", "AT4", "CE7"], keywords: [{ query: "\uCE74\uD398", categoryCode: "CE7", tag: "easy-cafe" }, { query: "\uC2DD\uB2F9", categoryCode: "FD6", tag: "easy-meal" }, { query: "\uACF5\uC6D0", categoryCode: "AT4", tag: "gentle-attraction" }], fallbackKeywords: [{ query: "\uB514\uC800\uD2B8", categoryCode: "CE7", tag: "soft-cafe" }, { query: "\uBE0C\uB7F0\uCE58", categoryCode: "FD6", tag: "casual-meal" }] },
+      low_energy: { weights: { CE7: 34, AT4: 26, FD6: 18, AD5: 4 }, cardMix: ["CE7", "AT4", "FD6"], itineraryMix: ["CE7", "AT4", "FD6", "CE7"], keywords: [{ query: "\uB514\uC800\uD2B8 \uCE74\uD398", categoryCode: "CE7", tag: "calm-cafe" }, { query: "\uACF5\uC6D0", categoryCode: "AT4", tag: "quiet-attraction" }, { query: "\uC0B0\uCC45", categoryCode: "AT4", tag: "easy-walk" }], fallbackKeywords: [{ query: "\uCC28", categoryCode: "CE7", tag: "tea-stop" }, { query: "\uC804\uC2DC", categoryCode: null, tag: "slow-culture" }] },
+      hungry: { weights: { FD6: 42, CE7: 18, AT4: 12, AD5: 2 }, cardMix: ["FD6", "CE7", "AT4"], itineraryMix: ["FD6", "CE7", "AT4", "FD6"], keywords: [{ query: "\uB9DB\uC9D1", categoryCode: "FD6", tag: "food-first" }, { query: "\uC2DD\uB2F9", categoryCode: "FD6", tag: "restaurant" }, { query: "\uCE74\uD398", categoryCode: "CE7", tag: "dessert-or-break" }], fallbackKeywords: [{ query: "\uAD6D\uBC25", categoryCode: "FD6", tag: "comfort-food" }, { query: "\uB9CC\uB450", categoryCode: "FD6", tag: "quick-bite" }] },
+      after_drinks: { weights: { FD6: 40, CE7: 22, AT4: 10, AD5: 2 }, cardMix: ["FD6", "CE7", "AT4"], itineraryMix: ["FD6", "CE7", "AT4", "FD6"], keywords: [{ query: "\uD574\uC7A5", categoryCode: "FD6", tag: "recovery-food" }, { query: "\uAD6D\uBC25", categoryCode: "FD6", tag: "comfort-food" }, { query: "\uCE74\uD398", categoryCode: "CE7", tag: "quiet-reset" }], fallbackKeywords: [{ query: "\uC8FD", categoryCode: "FD6", tag: "soft-meal" }, { query: "\uC0B0\uCC45", categoryCode: "AT4", tag: "gentle-walk" }] },
+      solo_wandering: { weights: { CE7: 28, AT4: 30, FD6: 14, AD5: 3 }, cardMix: ["CE7", "AT4", "FD6"], itineraryMix: ["CE7", "AT4", "FD6", "CE7"], keywords: [{ query: "\uCE74\uD398", categoryCode: "CE7", tag: "solo-cafe" }, { query: "\uC804\uC2DC", categoryCode: null, tag: "quiet-attraction" }, { query: "\uC0B0\uCC45", categoryCode: "AT4", tag: "flexible-walk" }], fallbackKeywords: [{ query: "\uC11C\uC810", categoryCode: null, tag: "bookish-stop" }, { query: "\uACF5\uC6D0", categoryCode: "AT4", tag: "scenic-stop" }] },
+      casual_date: { weights: { FD6: 28, CE7: 30, AT4: 24, AD5: 5 }, cardMix: ["FD6", "CE7", "AT4"], itineraryMix: ["FD6", "CE7", "AT4", "CE7"], keywords: [{ query: "\uB808\uC2A4\uD1A0\uB791", categoryCode: "FD6", tag: "date-meal" }, { query: "\uCE74\uD398", categoryCode: "CE7", tag: "date-cafe" }, { query: "\uC0B0\uCC45", categoryCode: "AT4", tag: "date-walk" }], fallbackKeywords: [{ query: "\uB514\uC800\uD2B8", categoryCode: "CE7", tag: "dessert-stop" }, { query: "\uC804\uC2DC", categoryCode: null, tag: "date-attraction" }] }
+    };
+
+    const liveItineraryTails = {
+      just_landed: "Start with the easiest first move and let the rest stay flexible.",
+      low_energy: "Nothing here assumes you want a packed or noisy sequence.",
+      hungry: "Food usually makes the first stop, then the pace can soften.",
+      after_drinks: "Keep the sequence calm and recovery-friendly rather than louder.",
+      solo_wandering: "This stays flexible enough to wander off-script if you want to.",
+      casual_date: "This keeps the flow pleasant and low-pressure instead of over-scripted."
+    };
+
+    async function buildLiveKakaoPlan(selection) {
+      await ensureKakaoSdkReady();
+      const searchState = await searchLivePlaces(selection);
+      const rankedCandidates = rankLiveCandidates(searchState.candidates, selection);
+      const cardPlaces = selectLiveCardPlaces(rankedCandidates, selection);
+
+      if (!cardPlaces.length) {
+        throw new Error("We could not find a strong nearby set right now. Please try another vibe or neighborhood.");
+      }
+
+      return {
+        selection,
+        picks: cardPlaces.map((place) => ({ ...place, name: place.placeName })),
+        itineraryPlaces: buildLiveItinerary(rankedCandidates, cardPlaces, selection),
+        note: buildLiveResultsNote(searchState, cardPlaces),
+        rankedCandidates
+      };
+    }
+
+    async function searchLivePlaces(selection) {
+      const timeConfig = liveTimeBuckets[selection.time];
+      const vibePlan = liveVibePlans[selection.vibe];
+      const primaryCategories = unique([...Object.keys(vibePlan.weights), ...(selection.time === "day" ? ["AD5"] : [])]).filter((code) => code !== "AD5" || selection.time === "day");
+
+      let candidates = await runLiveSearchBatch(selection, {
+        radius: timeConfig.radius,
+        categoryCodes: primaryCategories,
+        keywordSpecs: vibePlan.keywords.slice(0, 3),
+        stage: "primary"
+      });
+
+      const meta = { usedExpandedRadius: false, keywordFallback: false };
+
+      if (candidates.length < 12 || !hasLiveCoverage(candidates, vibePlan.cardMix)) {
+        meta.usedExpandedRadius = true;
+        candidates = dedupeLiveCandidates([
+          ...candidates,
+          ...await runLiveSearchBatch(selection, {
+            radius: timeConfig.expandedRadius,
+            categoryCodes: unique(["FD6", "CE7", "AT4", ...(selection.time === "day" ? ["AD5"] : [])]),
+            keywordSpecs: [...vibePlan.keywords, ...vibePlan.fallbackKeywords],
+            stage: "expanded"
+          })
+        ]);
+      }
+
+      if (candidates.length < 8 || !hasLiveCoverage(candidates, vibePlan.cardMix.slice(0, 2))) {
+        meta.keywordFallback = true;
+        candidates = dedupeLiveCandidates([
+          ...candidates,
+          ...await runLiveSearchBatch(selection, {
+            radius: timeConfig.maxRadius,
+            categoryCodes: [],
+            keywordSpecs: buildGenericFallbackQueries(selection),
+            stage: "keyword-fallback"
+          })
+        ]);
+      }
+
+      return { candidates, ...meta };
+    }
+
+    async function runLiveSearchBatch(selection, batch) {
+      const neighborhood = liveNeighborhoods[selection.neighborhood];
+      const center = neighborhood.center;
+      const categoryTasks = batch.categoryCodes.map((categoryCode) => liveCategorySearch(categoryCode, center, batch.radius).then((results) => results.map((result) => normalizeLivePlace(result, selection, { source: "category", radius: batch.radius, categoryCode, stage: batch.stage }))));
+      const keywordTasks = batch.keywordSpecs.map((spec) => liveKeywordSearch(neighborhood.keyword + " " + spec.query, center, batch.radius, spec.categoryCode).then((results) => results.map((result) => normalizeLivePlace(result, selection, { source: "keyword", radius: batch.radius, categoryCode: spec.categoryCode, tag: spec.tag, query: spec.query, stage: batch.stage }))));
+      const settled = await Promise.all([...categoryTasks, ...keywordTasks]);
+      return dedupeLiveCandidates(settled.flat());
+    }
+
+    function normalizeLivePlace(raw, selection, meta) {
+      const center = liveNeighborhoods[selection.neighborhood].center;
+      const lat = Number(raw.y);
+      const lng = Number(raw.x);
+      const distance = raw.distance ? Number(raw.distance) : Math.round(getLiveDistance(center.lat, center.lng, lat, lng));
+      const categoryGroupCode = raw.category_group_code || meta.categoryCode || inferLiveCategoryGroup(raw);
+      return {
+        id: raw.id || buildLiveDedupeKey(raw),
+        placeName: raw.place_name,
+        categoryName: raw.category_name || getLiveCategoryLabel(categoryGroupCode, raw.category_name),
+        categoryGroupCode,
+        categoryLabel: getLiveCategoryLabel(categoryGroupCode, raw.category_name),
+        primaryType: getLivePrimaryType(categoryGroupCode, raw.category_name),
+        addressName: raw.address_name || "",
+        roadAddressName: raw.road_address_name || "",
+        addressLine: raw.road_address_name || raw.address_name || "Address unavailable",
+        x: lng,
+        y: lat,
+        placeUrl: raw.place_url || "",
+        phone: raw.phone || "",
+        distance,
+        query: meta.query || "",
+        tag: meta.tag || "",
+        source: meta.source,
+        stage: meta.stage,
+        radius: meta.radius,
+        score: 0,
+        dedupeKey: buildLiveDedupeKey(raw)
+      };
+    }
+
+    function scoreLiveCandidate(candidate, selection) {
+      const vibePlan = liveVibePlans[selection.vibe];
+      const timeConfig = liveTimeBuckets[selection.time];
+      const text = (candidate.placeName + " " + candidate.categoryName).toLowerCase();
+      let score = 0;
+      score += vibePlan.weights[candidate.categoryGroupCode] || 10;
+      score += getLiveDistanceScore(candidate.distance, timeConfig.radius, timeConfig.maxRadius);
+      score += candidate.source === "category" ? 6 : 2;
+      score += candidate.roadAddressName ? 2 : 0;
+      if (selection.time === "short" && candidate.distance <= 700) score += 10;
+      if (selection.time === "day" && candidate.categoryGroupCode === "AD5") score += 12;
+      if (selection.vibe === "hungry" && candidate.primaryType === "eat") score += 12;
+      if (selection.vibe === "casual_date" && (candidate.primaryType === "cafe" || candidate.primaryType === "attraction")) score += 8;
+      if (selection.vibe === "solo_wandering" && (candidate.primaryType === "cafe" || candidate.primaryType === "attraction")) score += 8;
+      if (selection.vibe === "just_landed" && candidate.distance <= 900) score += 8;
+      if (selection.vibe === "low_energy" && candidate.distance <= 1200) score += 8;
+      if (text.includes("\uD574\uC7A5") || text.includes("\uAD6D\uBC25") || text.includes("\uC8FD") || text.includes("\uC124\uB801\uD0D5")) score += selection.vibe === "after_drinks" ? 14 : 4;
+      if (text.includes("\uB514\uC800\uD2B8") || text.includes("\uBCA0\uC774\uCEE4\uB9AC") || text.includes("\uCC28")) score += selection.vibe === "low_energy" ? 10 : 3;
+      if (text.includes("\uACF5\uC6D0") || text.includes("\uC0B0\uCC45") || text.includes("\uC804\uB9DD")) score += candidate.primaryType === "attraction" ? 7 : 3;
+      if (text.includes("\uC11C\uC810") || text.includes("\uC804\uC2DC") || text.includes("\uAC24\uB7EC\uB9AC")) score += selection.vibe === "solo_wandering" ? 10 : 4;
+      return score;
+    }
+
+    function buildLiveItinerary(rankedCandidates, cardPlaces, selection) {
+      const stopCount = liveTimeBuckets[selection.time].itineraryStops;
+      const vibePlan = liveVibePlans[selection.vibe];
+      const pool = dedupeLiveCandidates([...cardPlaces, ...rankedCandidates]);
+      const itinerary = [];
+
+      vibePlan.itineraryMix.forEach((desiredCode) => {
+        if (itinerary.length >= stopCount) return;
+        const match = pickLiveCandidate(pool, itinerary, (candidate) => candidate.categoryGroupCode === desiredCode, { allowSameType: selection.time === "day" });
+        if (match) itinerary.push(match);
+      });
+
+      while (itinerary.length < stopCount) {
+        const filler = pickLiveCandidate(pool, itinerary, () => true, { allowSameType: selection.time === "day" });
+        if (!filler) break;
+        itinerary.push(filler);
+      }
+
+      return orderLiveItinerary(itinerary, selection);
+    }
+
+    function showResults(plan) {
+      const timeConfig = liveTimeBuckets[plan.selection.time];
+      resultsSummary.innerHTML = "<strong>" + buildContextLine(plan.selection) + "</strong>. " + timeConfig.summary + " " + summaryCopy[plan.selection.vibe];
+      kakaoResultsNote.textContent = plan.note;
+      kakaoResultsNote.hidden = !plan.note;
+      resultsGrid.innerHTML = plan.picks.map((pick, index) => renderCard({ ...pick, isEmphasized: index === 0 }, plan.selection)).join("");
+      renderItinerary(plan.itineraryPlaces, plan.selection.time, plan.selection.vibe);
+      renderLiveMap(plan.picks, plan.selection.neighborhood);
+
+      document.querySelectorAll(".result-card").forEach((card) => {
+        card.addEventListener("click", (event) => {
+          const target = event.target;
+          if (target instanceof HTMLAnchorElement || target instanceof HTMLButtonElement) return;
+          setActiveLivePlace(card.dataset.placeId, { panToMarker: true, scrollCard: false });
+        });
+      });
+
+      document.querySelectorAll(".go-here").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          handleGoHereClick(button);
+          setActiveLivePlace(button.dataset.placeId, { panToMarker: true, scrollCard: false });
+        });
+      });
+
+      if (plan.picks[0]) {
+        setActiveLivePlace(plan.picks[0].id, { panToMarker: false, scrollCard: false });
+      }
+    }
+
+    function renderItinerary(stops, timeKey, vibeKey) {
+      const timeConfig = liveTimeBuckets[timeKey];
+      itineraryCard.innerHTML = `
+        <div class="itinerary-kicker">Mini-itinerary</div>
+        <h3>${escapeLive(timeConfig.itineraryTitle)}</h3>
+        <p>${escapeLive(timeConfig.itineraryDescription + " " + liveItineraryTails[vibeKey])}</p>
+        <div class="itinerary-stops">
+          ${stops.map((pick, index) => `
+            <div class="itinerary-stop">
+              <span class="stop-index">${index + 1}</span>
+              <div>
+                <span class="stop-name">${escapeLive(getLiveItineraryLabel(index, timeKey) + " " + pick.placeName)}</span>
+                <span class="stop-meta">${escapeLive(pick.categoryLabel)} / ${pick.distance ? pick.distance + "m" : "Nearby"}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderLiveMap(places, neighborhoodKey) {
+      if (!(window.kakao && window.kakao.maps)) return;
+      const neighborhood = liveNeighborhoods[neighborhoodKey];
+      const center = new window.kakao.maps.LatLng(neighborhood.center.lat, neighborhood.center.lng);
+
+      if (!kakaoState.map) {
+        kakaoState.map = new window.kakao.maps.Map(kakaoResultsMap, { center, level: neighborhood.mapLevel });
+        kakaoState.infoWindow = new window.kakao.maps.InfoWindow({ zIndex: 2 });
+      } else {
+        kakaoState.map.relayout();
+        kakaoState.map.setCenter(center);
+      }
+
+      clearLiveMarkers();
+      kakaoState.currentPlaces = places;
+      const bounds = new window.kakao.maps.LatLngBounds();
+
+      places.forEach((place) => {
+        const position = new window.kakao.maps.LatLng(place.y, place.x);
+        const marker = new window.kakao.maps.Marker({ position, title: place.placeName, image: createLiveMarkerImage(false) });
+        marker.setMap(kakaoState.map);
+        bounds.extend(position);
+        kakaoState.markers.set(place.id, marker);
+        window.kakao.maps.event.addListener(marker, "click", () => {
+          setActiveLivePlace(place.id, { panToMarker: true, scrollCard: true });
+        });
+      });
+
+      if (places.length === 1) {
+        kakaoState.map.setCenter(new window.kakao.maps.LatLng(places[0].y, places[0].x));
+        kakaoState.map.setLevel(4);
+      } else if (places.length > 1) {
+        kakaoState.map.setBounds(bounds);
+      }
+    }
+
+    function buildGenericFallbackQueries(selection) {
+      const queries = [
+        { query: "\uCE74\uD398", categoryCode: "CE7", tag: "broad-cafe" },
+        { query: "\uC2DD\uB2F9", categoryCode: "FD6", tag: "broad-food" },
+        { query: "\uACF5\uC6D0", categoryCode: "AT4", tag: "broad-attraction" },
+        { query: "\uC804\uC2DC", categoryCode: null, tag: "broad-culture" }
+      ];
+      if (selection.time === "day") {
+        queries.push({ query: "\uC219\uC18C", categoryCode: "AD5", tag: "broad-stay" });
+      }
+      return queries;
+    }
+
+    function inferLiveCategoryGroup(raw) {
+      const text = (raw.category_name || "").toLowerCase();
+      if (text.includes("\uC219\uBC15") || text.includes("\uD638\uD154") || text.includes("\uAC8C\uC2A4\uD2B8\uD558\uC6B0\uC2A4")) return "AD5";
+      if (text.includes("\uCE74\uD398") || text.includes("\uCEE4\uD53C") || text.includes("\uB514\uC800\uD2B8")) return "CE7";
+      if (text.includes("\uAD00\uAD11") || text.includes("\uACF5\uC6D0") || text.includes("\uC804\uC2DC") || text.includes("\uBB38\uD654")) return "AT4";
+      return "FD6";
+    }
+
+    function getLiveCategoryLabel(categoryGroupCode, categoryName) {
+      if (liveCategoryMeta[categoryGroupCode]) return liveCategoryMeta[categoryGroupCode].label;
+      const text = (categoryName || "").toLowerCase();
+      if (text.includes("\uCE74\uD398") || text.includes("\uB514\uC800\uD2B8")) return "Cafe";
+      if (text.includes("\uC219\uBC15") || text.includes("\uD638\uD154")) return "Stay";
+      if (text.includes("\uACF5\uC6D0") || text.includes("\uC804\uC2DC") || text.includes("\uAD00\uAD11")) return "Attraction";
+      return "Restaurant";
+    }
+
+    function getLivePrimaryType(categoryGroupCode, categoryName) {
+      if (liveCategoryMeta[categoryGroupCode]) return liveCategoryMeta[categoryGroupCode].type;
+      const text = (categoryName || "").toLowerCase();
+      if (text.includes("\uCE74\uD398") || text.includes("\uB514\uC800\uD2B8")) return "cafe";
+      if (text.includes("\uC219\uBC15") || text.includes("\uD638\uD154")) return "stay";
+      if (text.includes("\uACF5\uC6D0") || text.includes("\uC804\uC2DC") || text.includes("\uAD00\uAD11")) return "attraction";
+      return "eat";
+    }
+
+    // Final runtime overrides for the Kakao-backed MVP.
+    const runtimeResultsNote = document.getElementById("results-note");
+    const runtimeResultsMap = document.getElementById("results-map");
+    const runtimeKakaoState = {
+      readyPromise: null,
+      places: null,
+      map: null,
+      infoWindow: null,
+      markers: new Map(),
+      currentPlaces: []
+    };
+
+    function unique(values) {
+      return Array.from(new Set(values.filter(Boolean)));
+    }
+
+    function escapeLive(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showResults(plan) {
+      const timeConfig = liveTimeBuckets[plan.selection.time];
+      resultsSummary.innerHTML = "<strong>" + buildContextLine(plan.selection) + "</strong>. " + timeConfig.summary + " " + summaryCopy[plan.selection.vibe];
+      runtimeResultsNote.textContent = plan.note;
+      runtimeResultsNote.hidden = !plan.note;
+      resultsGrid.innerHTML = plan.picks.map((pick, index) => renderCard({ ...pick, isEmphasized: index === 0 }, plan.selection)).join("");
+      renderItinerary(plan.itineraryPlaces, plan.selection.time, plan.selection.vibe);
+      renderLiveMap(plan.picks, plan.selection.neighborhood);
+
+      document.querySelectorAll(".result-card").forEach((card) => {
+        card.addEventListener("click", (event) => {
+          const target = event.target;
+          if (target instanceof HTMLAnchorElement || target instanceof HTMLButtonElement) return;
+          setActiveLivePlace(card.dataset.placeId, { panToMarker: true, scrollCard: false });
+        });
+      });
+
+      document.querySelectorAll(".go-here").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          handleGoHereClick(button);
+          setActiveLivePlace(button.dataset.placeId, { panToMarker: true, scrollCard: false });
+        });
+      });
+
+      if (plan.picks[0]) {
+        setActiveLivePlace(plan.picks[0].id, { panToMarker: false, scrollCard: false });
+      }
+    }
+
+    function renderItinerary(stops, timeKey, vibeKey) {
+      const timeConfig = liveTimeBuckets[timeKey];
+      itineraryCard.innerHTML = `
+        <div class="itinerary-kicker">Mini-itinerary</div>
+        <h3>${escapeLive(timeConfig.itineraryTitle)}</h3>
+        <p>${escapeLive(timeConfig.itineraryDescription + " " + liveItineraryTails[vibeKey])}</p>
+        <div class="itinerary-stops">
+          ${stops.map((pick, index) => `
+            <div class="itinerary-stop">
+              <span class="stop-index">${index + 1}</span>
+              <div>
+                <span class="stop-name">${escapeLive(getLiveItineraryLabel(index, timeKey) + " " + pick.placeName)}</span>
+                <span class="stop-meta">${escapeLive(pick.categoryLabel)} / ${pick.distance ? pick.distance + "m" : "Nearby"}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderLiveMap(places, neighborhoodKey) {
+      if (!(window.kakao && window.kakao.maps)) return;
+      const neighborhood = liveNeighborhoods[neighborhoodKey];
+      const center = new window.kakao.maps.LatLng(neighborhood.center.lat, neighborhood.center.lng);
+
+      if (!runtimeKakaoState.map) {
+        runtimeKakaoState.map = new window.kakao.maps.Map(runtimeResultsMap, { center, level: neighborhood.mapLevel });
+        runtimeKakaoState.infoWindow = new window.kakao.maps.InfoWindow({ zIndex: 2 });
+      } else {
+        runtimeKakaoState.map.relayout();
+        runtimeKakaoState.map.setCenter(center);
+      }
+
+      clearLiveMarkers();
+      runtimeKakaoState.currentPlaces = places;
+      const bounds = new window.kakao.maps.LatLngBounds();
+
+      places.forEach((place) => {
+        const position = new window.kakao.maps.LatLng(place.y, place.x);
+        const marker = new window.kakao.maps.Marker({ position, title: place.placeName, image: createLiveMarkerImage(false) });
+        marker.setMap(runtimeKakaoState.map);
+        bounds.extend(position);
+        runtimeKakaoState.markers.set(place.id, marker);
+        window.kakao.maps.event.addListener(marker, "click", () => {
+          setActiveLivePlace(place.id, { panToMarker: true, scrollCard: true });
+        });
+      });
+
+      if (places.length === 1) {
+        runtimeKakaoState.map.setCenter(new window.kakao.maps.LatLng(places[0].y, places[0].x));
+        runtimeKakaoState.map.setLevel(4);
+      } else if (places.length > 1) {
+        runtimeKakaoState.map.setBounds(bounds);
+      }
+    }
+
+    function openFlow() {
+      formSection.hidden = false;
+      hideResults();
+      goToStep(0);
+      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      void warmKakaoSdk();
+    }
+
+    function hideResults() {
+      resultsSection.hidden = true;
+      resultsSection.classList.remove("visible");
+      saveFeedback.textContent = "";
+      runtimeResultsNote.hidden = true;
+    }
+
+    async function completeFlow() {
+      const selection = getSelection();
+      if (!selection.neighborhood || !selection.time || !selection.vibe) {
+        formFeedback.textContent = "Choose one answer for all 3 questions to get your picks.";
+        return;
+      }
+
+      try {
+        formFeedback.textContent = "Finding nearby Kakao places...";
+        currentPlan = await buildLiveKakaoPlan(selection);
+        incrementMetric("getPicks");
+        incrementMetric("plansGenerated");
+        formFeedback.textContent = "";
+        showResults(currentPlan);
+        resultsSection.hidden = false;
+        resultsSection.classList.add("visible");
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        formFeedback.textContent = error instanceof Error ? error.message : "We could not load Kakao place results right now. Please try again.";
+      }
+    }
+
+    async function warmKakaoSdk() {
+      try {
+        await ensureKakaoSdkReady();
+      } catch (error) {
+        // Only surface setup issues when the user asks for results.
+      }
+    }
+
+    function ensureKakaoSdkReady() {
+      if (runtimeKakaoState.readyPromise) return runtimeKakaoState.readyPromise;
+
+      const jsKey = (window.NIRO_CONFIG && window.NIRO_CONFIG.kakaoJavaScriptKey) || "";
+      if (!jsKey) {
+        return Promise.reject(new Error("Kakao Maps is not configured. Set NIRO_KAKAO_JAVASCRIPT_KEY and run the local server."));
+      }
+
+      runtimeKakaoState.readyPromise = new Promise((resolve, reject) => {
+        if (window.kakao && window.kakao.maps && window.kakao.maps.services) {
+          runtimeKakaoState.places = new window.kakao.maps.services.Places();
+          resolve(window.kakao);
+          return;
+        }
+
+        const existing = document.querySelector('script[data-kakao-sdk="true"]');
+        if (existing) {
+          existing.addEventListener("load", onLoad, { once: true });
+          existing.addEventListener("error", () => reject(new Error("Kakao Maps SDK failed to load.")), { once: true });
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=" + encodeURIComponent(jsKey);
+        script.async = true;
+        script.dataset.kakaoSdk = "true";
+        script.addEventListener("load", onLoad, { once: true });
+        script.addEventListener("error", () => reject(new Error("Kakao Maps SDK failed to load.")), { once: true });
+        document.head.appendChild(script);
+
+        function onLoad() {
+          window.kakao.maps.load(() => {
+            runtimeKakaoState.places = new window.kakao.maps.services.Places();
+            resolve(window.kakao);
+          });
+        }
+      });
+
+      return runtimeKakaoState.readyPromise;
+    }
+
+    function liveCategorySearch(categoryCode, center, radius) {
+      return new Promise((resolve) => {
+        runtimeKakaoState.places.categorySearch(
+          categoryCode,
+          (data, status) => {
+            if (status === window.kakao.maps.services.Status.OK) {
+              resolve(data);
+              return;
+            }
+            resolve([]);
+          },
+          {
+            location: new window.kakao.maps.LatLng(center.lat, center.lng),
+            radius,
+            sort: window.kakao.maps.services.SortBy.DISTANCE,
+            size: 15
+          }
+        );
+      });
+    }
+
+    function liveKeywordSearch(query, center, radius, categoryCode) {
+      return new Promise((resolve) => {
+        const options = {
+          location: new window.kakao.maps.LatLng(center.lat, center.lng),
+          radius,
+          sort: window.kakao.maps.services.SortBy.DISTANCE,
+          size: 15
+        };
+
+        if (categoryCode) {
+          options.category_group_code = categoryCode;
+        }
+
+        runtimeKakaoState.places.keywordSearch(query, (data, status) => {
+          if (status === window.kakao.maps.services.Status.OK) {
+            resolve(data);
+            return;
+          }
+          resolve([]);
+        }, options);
+      });
+    }
+
+    function rankLiveCandidates(candidates, selection) {
+      return dedupeLiveCandidates(
+        candidates
+          .map((candidate) => ({ ...candidate, score: scoreLiveCandidate(candidate, selection) }))
+          .sort((a, b) => b.score - a.score || a.distance - b.distance || a.placeName.localeCompare(b.placeName))
+      );
+    }
+
+    function selectLiveCardPlaces(rankedCandidates, selection) {
+      const vibePlan = liveVibePlans[selection.vibe];
+      const selected = [];
+
+      vibePlan.cardMix.forEach((desiredCode) => {
+        const match = pickLiveCandidate(rankedCandidates, selected, (candidate) => candidate.categoryGroupCode === desiredCode);
+        if (match) selected.push(match);
+      });
+
+      while (selected.length < 3) {
+        const fallback = pickLiveCandidate(rankedCandidates, selected, () => true, { allowSameType: selection.vibe === "hungry" });
+        if (!fallback) break;
+        selected.push(fallback);
+      }
+
+      return selected.slice(0, 3);
+    }
+
+    function pickLiveCandidate(candidates, selected, predicate, options = {}) {
+      for (const candidate of candidates) {
+        if (!predicate(candidate)) continue;
+        if (selected.some((item) => isLiveDuplicate(item, candidate))) continue;
+        if (!options.allowSameType && selected.filter((item) => item.primaryType === candidate.primaryType).length >= 2) continue;
+        return candidate;
+      }
+      return null;
+    }
+
+    function orderLiveItinerary(stops, selection) {
+      const priority = {
+        just_landed: ["cafe", "eat", "attraction", "stay"],
+        low_energy: ["cafe", "attraction", "eat", "stay"],
+        hungry: ["eat", "cafe", "attraction", "stay"],
+        after_drinks: ["eat", "cafe", "attraction", "stay"],
+        solo_wandering: ["cafe", "attraction", "eat", "stay"],
+        casual_date: ["eat", "cafe", "attraction", "stay"]
+      }[selection.vibe];
+
+      return [...stops].sort((a, b) => {
+        const priorityDelta = priority.indexOf(a.primaryType) - priority.indexOf(b.primaryType);
+        if (priorityDelta !== 0) return priorityDelta;
+        return a.distance - b.distance;
+      });
+    }
+
+    function buildLiveResultsNote(searchState, picks) {
+      if (!picks.length) return "We could not find a strong nearby set right now. Try another moment.";
+      if (searchState.keywordFallback || searchState.usedExpandedRadius || picks.length < 3) return "We found a lighter set of nearby picks for this moment.";
+      return "";
+    }
+
+    function renderCard(pick, selection) {
+      const kakaoLink = pick.placeUrl ? `<a class="card-link" href="${escapeLive(pick.placeUrl)}" target="_blank" rel="noopener noreferrer">Open in Kakao Map</a>` : "";
+
+      return `
+        <article class="result-card${pick.isEmphasized ? " is-emphasized" : ""}" data-place-id="${pick.id}">
+          <div class="card-topline">
+            <div>
+              <div class="category-pill">${escapeLive(pick.categoryLabel)}</div>
+              <h3>${escapeLive(pick.placeName)}</h3>
+            </div>
+            <div class="meta-pill">${pick.distance ? pick.distance + "m away" : "Nearby"}</div>
+          </div>
+          <p class="card-address">${escapeLive(pick.addressLine)}</p>
+          <p class="why"><strong>Why this fits now:</strong> ${escapeLive(buildLiveWhy(pick, selection))}</p>
+          <div class="card-badges">
+            <span class="badge-pill">${escapeLive(getConfidenceLabel(pick, selection))}</span>
+          </div>
+          <div class="trust-cue">
+            <span class="trust-label">Context fit</span>
+            <span>${escapeLive(buildLiveTrustCue(pick, selection))}</span>
+          </div>
+          <div class="card-actions">
+            <button class="button ghost go-here" type="button" data-place-id="${pick.id}">${goHereLabel}</button>
+            ${kakaoLink}
+          </div>
+        </article>
+      `;
+    }
+
+    function getConfidenceLabel(pick, selection) {
+      if (pick.distance <= 700) return "Easy first stop";
+      if (selection.vibe === "low_energy") return "Low-pressure choice";
+      if (selection.vibe === "solo_wandering") return "Good solo stop";
+      if (selection.vibe === "casual_date") return "Comfortable date move";
+      return "Good nearby fit";
+    }
+
+    function buildLiveWhy(pick, selection) {
+      const neighborhoodLabel = labels.neighborhood[selection.neighborhood];
+      const distanceTone = pick.distance <= 700 ? "Very close to " + neighborhoodLabel : pick.distance <= 1500 ? "Within easy reach of " + neighborhoodLabel : "A workable stop from " + neighborhoodLabel;
+      if (selection.vibe === "hungry" && pick.primaryType === "eat") return distanceTone + " and strong as a food-first stop.";
+      if (selection.vibe === "just_landed" && (pick.primaryType === "cafe" || pick.primaryType === "eat")) return distanceTone + " and easy to start with when you want a low-friction first move.";
+      if (selection.vibe === "low_energy") return distanceTone + " and easier than committing to something louder or farther out.";
+      if (selection.vibe === "after_drinks" && pick.primaryType === "eat") return distanceTone + " and useful if recovery matters more than momentum.";
+      if (selection.vibe === "solo_wandering") return distanceTone + " and flexible enough to drop into without overplanning.";
+      if (selection.vibe === "casual_date") return distanceTone + " and works for a calm, low-pressure sequence.";
+      return distanceTone + " and a sensible fit for this moment.";
+    }
+
+    function buildLiveTrustCue(pick, selection) {
+      if (pick.distance <= 600) return "Easy first stop if you want something close by.";
+      if (selection.vibe === "solo_wandering") return "Works well if you want a flexible solo stop.";
+      if (selection.vibe === "casual_date") return "Comfortable choice if you want the plan to stay easy.";
+      if (selection.vibe === "after_drinks") return "Good when you want the next move to feel calmer.";
+      return "Low-pressure choice for this part of the neighborhood.";
+    }
+
+    function getLiveItineraryLabel(index, timeKey) {
+      const labelsByTime = {
+        short: ["Start at", "Optional next stop:"],
+        medium: ["Start at", "Then move to", "Finish with"],
+        long: ["Start at", "Then move to", "Later, head to", "Optional finish:"],
+        day: ["Start at", "Then move to", "Later, keep", "Optional overnight anchor:"]
+      };
+      return labelsByTime[timeKey][index] || "Then";
+    }
+
+    function clearLiveMarkers() {
+      runtimeKakaoState.markers.forEach((marker) => marker.setMap(null));
+      runtimeKakaoState.markers.clear();
+      if (runtimeKakaoState.infoWindow) runtimeKakaoState.infoWindow.close();
+    }
+
+    function setActiveLivePlace(placeId, options = {}) {
+      document.querySelectorAll(".result-card").forEach((card) => {
+        card.classList.toggle("is-active", card.dataset.placeId === placeId);
+      });
+
+      runtimeKakaoState.markers.forEach((marker, markerId) => {
+        marker.setImage(createLiveMarkerImage(markerId === placeId));
+        marker.setZIndex(markerId === placeId ? 3 : 1);
+      });
+
+      const place = runtimeKakaoState.currentPlaces.find((item) => item.id === placeId);
+      const marker = runtimeKakaoState.markers.get(placeId);
+      if (!place || !marker) return;
+
+      runtimeKakaoState.infoWindow.setContent('<div style="padding:8px 10px;font-size:12px;line-height:1.4;">' + escapeLive(place.placeName) + "<br>" + escapeLive(place.categoryLabel) + "</div>");
+      runtimeKakaoState.infoWindow.open(runtimeKakaoState.map, marker);
+      if (options.panToMarker) runtimeKakaoState.map.panTo(marker.getPosition());
+      if (options.scrollCard) {
+        const card = document.querySelector(`.result-card[data-place-id="${placeId}"]`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function createLiveMarkerImage(isActive) {
+      const fill = isActive ? "%23154d4a" : "%231f6b67";
+      const svg = "data:image/svg+xml;charset=UTF-8," +
+        "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'>" +
+        "<path fill='" + fill + "' d='M18 2C10.27 2 4 8.27 4 16c0 10.27 14 28 14 28s14-17.73 14-28C32 8.27 25.73 2 18 2z'/>" +
+        "<circle fill='white' cx='18' cy='16' r='6'/>" +
+        "</svg>";
+      return new window.kakao.maps.MarkerImage(svg, new window.kakao.maps.Size(36, 48), { offset: new window.kakao.maps.Point(18, 46) });
+    }
+
+    function hasLiveCoverage(candidates, desiredCodes) {
+      return desiredCodes.every((code) => candidates.some((candidate) => candidate.categoryGroupCode === code));
+    }
+
+    function dedupeLiveCandidates(candidates) {
+      const seen = new Map();
+      candidates.forEach((candidate) => {
+        const key = candidate.dedupeKey || candidate.id;
+        const existing = seen.get(key);
+        if (!existing || candidate.score > existing.score) seen.set(key, candidate);
+      });
+      return Array.from(seen.values());
+    }
+
+    function isLiveDuplicate(a, b) {
+      if (a.id === b.id || a.dedupeKey === b.dedupeKey) return true;
+      return normalizeLiveText(a.placeName) === normalizeLiveText(b.placeName) && Math.abs(a.distance - b.distance) < 120;
+    }
+
+    function getLiveDistanceScore(distance, baseRadius, maxRadius) {
+      if (!distance) return 0;
+      const softMax = Math.max(baseRadius, maxRadius);
+      const normalized = Math.max(0, 1 - (distance / softMax));
+      return Math.round(normalized * 32);
+    }
+
+    function buildLiveDedupeKey(raw) {
+      return normalizeLiveText((raw.place_name || "") + "|" + (raw.road_address_name || raw.address_name || ""));
+    }
+
+    function normalizeLiveText(value) {
+      return String(value || "").toLowerCase().replace(/[^a-z0-9\u3131-\u318e\uac00-\ud7a3]/g, "");
+    }
+
+    function getLiveDistance(lat1, lng1, lat2, lng2) {
+      const toRad = (value) => (value * Math.PI) / 180;
+      const earthRadius = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return earthRadius * c;
+    }
+  </script>
+</body>
+</html>
+
